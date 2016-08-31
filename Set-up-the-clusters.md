@@ -43,3 +43,4 @@ In order to use this file (I'll assume the file is called server.hcl) to start t
 
 As long as you run both the Consul and Nomad agent on the same machine then you should get scheduling and service discovery working together for free!
 
+Now if you run ```nomad server-members``` you should get this:
