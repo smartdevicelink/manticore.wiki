@@ -43,4 +43,11 @@ In order to use this file (I'll assume the file is called server.hcl) to start t
 
 As long as you run both the Consul and Nomad agent on the same machine then you should get scheduling and service discovery working together for free!
 
-Now if you run ```nomad server-members``` you should get this:
+Now if you run ```nomad server-members``` you should get this:  
+```Error querying servers: Get http://127.0.0.1:4646/v1/agent/members: dial tcp 127.0.0.1:4646: getsockopt: connection refused```
+
+We changed the bind address of this Nomad server, and in this case the ```nomad``` command assumes it communicates to Nomad on localhost. All this means is we need to change the command to this:  
+```nomad server-members -address=http://<bind address of Nomad server>:4646```  
+And now we will see the list of Nomad servers that are connected. We should just have one.
+
+This Ubuntu machine will have the servers running. Now it's time to start another Ubuntu machine that will have client agents that can communicate with the servers. I will explain why it's important to have agents in the next article.
