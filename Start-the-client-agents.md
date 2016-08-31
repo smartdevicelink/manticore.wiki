@@ -28,3 +28,39 @@ If you see this message then you are good to go:
 
 ## Start the Nomad client agent
 
+Similar to how we started the Nomad server agent, we will also use an HCL file to pass in configurations.
+
+```
+# The address the nomad agent will bind to
+bind_addr="127.0.0.1" # Replace this with your machine's IP
+log_level="DEBUG"
+
+data_dir="/tmp/nomad"
+
+consul {
+    # Consul's Client agent Address. The Nomad agent connects to Consul through the running consul client agent
+    address = "127.0.0.1:8500" # Keep port 8500, but replace with your machine's IP
+}
+
+# Client configuration
+client {
+    enabled = true
+    # A list of Nomad servers to connect to. You only need one running server for this to work
+    # Keep port 4647, but replace with the IP of the Nomad server
+    servers = ["127.0.0.1:4647"] 
+}
+
+ports {
+    # The port you use to communicate to the Nomad client agent over HTTP
+    # If you don't have this then the default changes to 4646.
+    http = 4646
+}
+```
+
+Now run the agent, passing in the file above (assuming it's called client.hcl)  
+```nomad agent -config client.hcl```
+
+Try running a nomad command. Don't forget to pass in the IP address of where Nomad is listening  
+```nomad status -address=http://<ip>:4646```
+
+If you made it this far then congratulations. You are ready to start running jobs.
