@@ -21,4 +21,4 @@ There are several problems in managing many applications that can talk to each o
 These types of programs are extremely difficult to write, which is why Manticore relies on two other programs.  
 These programs are Nomad (scheduler) and Consul (service discovery and key value store). They are powerful when combined and allow the possibility of cores and hmis communicating. However, there is still plenty of work to set them up and extra code necessary.
 
-Check out how to set up a simple Consul and Nomad cluster next.
+[[Check out how to set up a simple Consul and Nomad cluster next.|Set up the clusters]]
