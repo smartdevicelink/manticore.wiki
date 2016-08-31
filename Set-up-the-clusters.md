@@ -55,4 +55,4 @@ We changed the bind address of this Nomad server, and in this case the ```nomad`
 ```nomad server-members -address=http://<bind address of Nomad server>:4646```  
 And now we will see the list of Nomad servers that are connected. We should just have one.
 
-This Ubuntu machine will have the servers running. Now it's time to start another Ubuntu machine that will have client agents that can communicate with the servers. [[I will explain why it's important to have agents in the next section.|Create the agents]]
+This Ubuntu machine will have the servers running. Now it's time to start another Ubuntu machine that will have client agents that can communicate with the servers. [[I will explain why it's important to have agents in the next section.|Start the client agents]]
