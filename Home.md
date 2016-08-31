@@ -1,4 +1,4 @@
-# Table of contents
+## Table of contents
 
 It is recommended you follow these in order
 
