@@ -6,4 +6,4 @@ It is recommended you follow these in order
 
 [[Set up the clusters|Set up the clusters]]
 
-[[Create the agents|Create the agents]]
+[[Start the client agents|Start the client agents]]
