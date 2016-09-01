@@ -2,7 +2,7 @@
 
 Having client agents for both Nomad and Consul are essential. The purpose of the client agents is to automatically be able to communicate with the Nomad/Consul servers so that any requests to the client agent can be forwarded to the server.  
 
-As long as the client agents know the address of one running server on start up, they will automatically know the addresses of the server cluster. This is essential because now applications on different machines that want to talk to the server can just send a request to the local agent instead of having a hard coded server address and running the risk of not being able to contact the cluster if that specific server goes down. We will use this technique to set up our Consul and Nomad client agents.
+As long as the client agents know the address of one running server on start up, they will automatically know the addresses of the server cluster. This is essential because now applications on different machines that want to talk to the server can just send a request to the local agent instead of having a hard coded server address and running the risk of not being able to contact the cluster if that specific server goes down. We will use this feature when we set up our Consul and Nomad client agents.
 
 ## Start the Consul client agent
 
