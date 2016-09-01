@@ -11,7 +11,7 @@ It would also help if you add the binaries to your path.
 ## Start the Consul server agent
 Now it's time to start the Consul server. Here is the magic command:  
 ```consul agent -server -data-dir="/tmp/consul" -node=agent-one -bind=127.0.0.1 -bootstrap-expect 1```
-  * ```consul agent``` starts Consul. ```-server``` dictates that the Consul starts in server mode
+  * ```consul agent``` starts Consul. ```-server``` dictates that the Consul agent starts in server mode
   * ```-data-dir``` is the directory Consul stores stuff. You need this, so just put it wherever you think it's appropriate
   * ```-node=<name>``` gives the server node a name. This can help if you have many servers and need a specific one
   * ```-bind=<ip>``` is the address that Consul will attach itself to. If another Consul agent wants to communicate with this server, that is the address that the agent needs to use. Just make it the address of your host machine, and make sure the machine has an IP address that you can access on your local network.
