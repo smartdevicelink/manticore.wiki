@@ -1,6 +1,6 @@
 ## Installation
 We will now set up Consul and Nomad. Both tools are developed by Hashicorp and so they have similar architecture.  
-They are a single binary file and you decide in which "mode" to start them up. You can find basic information about starting them up [[here|https://www.consul.io/intro/index.html]] but ideally we want 3 **or** 5 Consul servers running that communicate with each other so that if one dies we don't lose availability.   
+They are a single binary file and you decide in which "mode" to start them up. You can find basic information about starting them up [[here|https://www.consul.io/intro/index.html]] and [[here|https://www.nomadproject.io/intro/getting-started/running.html]] but ideally we want 3 **or** 5 of these servers running that communicate with each other so that if one dies we don't lose availability.   
 
 We are going to start up only one Nomad and one Consul server. Don't do this in production. Seriously.
 
