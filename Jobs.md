@@ -2,7 +2,7 @@
 
 Nomad schedules jobs. It does this by being fed job files. Job files are composed of many groups, where each group can have many tasks, and each task has a service. Tasks in the same group will be scheduled on the same machine. You can also duplicate the same group in order to have many of the same kind of task. A task is where we specify which Docker image we want to run.
 
-These job files can get _really_ large, especially with Manticore. That's why this project relies on the help of the npm module nomad-helper (which I may have created for the purpose of this project). You can see how it works inside the controller.js file.
+These job files can get _really_ large, especially with Manticore. That's why this project relies on the help of the npm module nomad-helper, which I may have created for the purpose of this project. You can see how it works inside the controller.js file.
 
 Because we are running this under Nomad, Nomad actually passes in some helpful environment variables to our container once it starts up. You can see the full list of variables it passes [[here|https://www.nomadproject.io/docs/jobspec/interpreted.html]], but we only need stuff like the IP of the host machine in order to contact the local agents. 
 
