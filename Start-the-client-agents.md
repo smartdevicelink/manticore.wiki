@@ -63,4 +63,4 @@ Now run the agent, passing in the file above (assuming it's called client.hcl)
 Try running a nomad command. Don't forget to pass in the IP address of where Nomad is listening  
 ```nomad status -address=http://<ip of nomad client agent>:4646```
 
-If you made it this far then congratulations. You are ready to start running jobs.
+If you made it this far then congratulations. [[You are ready to start running jobs.|Jobs]]
