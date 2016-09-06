@@ -26,6 +26,8 @@ If we didn't specify the -client flag then we could leave out the -rpc-addr flag
 If you see this message then you are good to go:  
 ```Successfully joined cluster by contacting 1 nodes.```
 
+Sidenote: Apparently using an address of a consul client agent that is connected to the servers will also allow your agent to find the servers.
+
 ## Start the Nomad client agent
 
 Similar to how we started the Nomad server agent, we will also use an HCL file to pass in configurations.
