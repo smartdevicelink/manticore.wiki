@@ -37,3 +37,28 @@ server {
 }
 ```
 
+## Start the client agents
+
+SSH into the larger machine and set up client agents to connect to the server agents!
+
+```
+# Send the stream logs to a file and run the processes in the background.
+sudo consul agent -data-dir="/tmp/consul" -node=consul-client-A -bind=<machine's ip> -client=<machine's ip> >> /var/log/consul/output.log &
+
+sudo nomad agent -config client.hcl >> /var/log/nomad/output.log &
+```
+
+The client.hcl file:
+```
+bind_addr="<machine's ip>"
+log_level="DEBUG"
+data_dir="/tmp/nomad"
+consul {
+    address="<ip of consul client agent, this machine>:8500"
+}
+client {
+    enabled = true
+    servers = ["<ip of consul server agent>:4647"]
+}
+```
+
