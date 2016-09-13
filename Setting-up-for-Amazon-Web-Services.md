@@ -67,4 +67,4 @@ The consul agent needs to join the cluster
 consul join -rpc-addr=<machine's ip>:8400 <ip of consul server agent>
 ```
 
-As long as you have Docker installed on the machine then you should be ready to start running job as usual.
+As long as you have Docker installed on the machine then you should be ready to start running jobs as usual.
