@@ -62,3 +62,7 @@ client {
 }
 ```
 
+The consul agent needs to join the cluster
+```
+consul join -rpc-addr=<machine's ip>:8400 <ip of consul server agent>
+```
