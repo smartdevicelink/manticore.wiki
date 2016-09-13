@@ -21,3 +21,5 @@ There are a few endpoints you can use, but right now the only one worth mentioni
 You need to send a POST request to that address with the right information to start it. Check [[here|https://github.com/smartdevicelink/manticore/blob/master/docs/API/index.md]] for more information.
 
 If you want to stop the job-creator job then run ```nomad stop -address=http://<ip>:4646 job-creator```
+
+[[It's now time to learn how to get this system set up on Amazon Web Services|Setting up for Amazon Web Services]]
