@@ -68,3 +68,7 @@ consul join -rpc-addr=<machine's ip>:8400 <ip of consul server agent>
 ```
 
 As long as you have Docker installed on the machine then you should be ready to start running jobs as usual.
+```
+sudo yum install docker
+sudo service docker start
+```
