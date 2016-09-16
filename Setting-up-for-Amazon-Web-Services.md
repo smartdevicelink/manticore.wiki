@@ -14,7 +14,7 @@ In case you are unsure of a starting point, here are the following I've used for
     *  Custom TCP on ports 8400, 8500, 8600, 4646-4648, 8300-8302
 
 The ports exposed are for consul and nomad to communicate with each other across machines in the same network.
-It's important they are part of the same security group so that communication can happen.
+It's important they are part of the same security group so that communication can happen. Also, make sure that nobody outside the network can interact with Consul and Nomad, except for you when you need to SSH into the machines.
 
 ## Start the server agents
 
