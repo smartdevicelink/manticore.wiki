@@ -4,6 +4,8 @@ It is recommended you follow these in order
 
 [[Introduction|Introduction]]
 
+[[Architecture|Architecture]]
+
 [[Set up the clusters|Set up the clusters]]
 
 [[Start the client agents|Start the client agents]]
