@@ -1,8 +1,9 @@
 ## Introduction
 
-It would be really nice if this can be set up on AWS because it makes starting new machines really easy and the networking setup is simple. This section assumes you have an account set up and have the ability to launch EC2 instances.
+It would be really nice if this can be set up on AWS because it makes starting new machines really easy and the networking setup is simple. This section assumes you have an account set up and have the ability to launch EC2 instances. Furthermore, you will need a domain that you can use in order to ease the process of routing users to their core and HMI.
 
 I will still only launch one server agent of Consul and Nomad, but you should have 3 or 5 of each in production. The server agents will be on one EC2 instance and the client agents will be on another.
+
 
 ## Setup the EC2 Instance
 In case you are unsure of a starting point, here are the following I've used for development:
@@ -71,3 +72,14 @@ As long as you have Docker installed on the machine then you should be ready to 
 sudo yum install docker
 sudo service docker start
 ```
+
+## Set up Nginx
+
+Next, we need Nginx in order to route clients to Manticore's web app and to cores and hmis. Manticore will actually set up Nginx config files for us! All we need to do is to give ownership of /etc/nginx/conf.d to the user running Manticore so that it can write freely to that folder. Also, make sure nginx is running
+
+```
+sudo yum install nginx
+sudo chown -R ec2-user:ec2-user /etc/nginx/conf.d
+sudo service nginx start
+```
+
