@@ -8,7 +8,7 @@ Note that since Manticore is designed to be completely distributed, you can have
 
 For those curious, here is the model more suited for serious business.
 
-![Manticore Production Model](https://i.imgsafe.org/d5cc5adbf1.png)
+![Manticore Production Model](https://i.imgsafe.org/d5dad289af.png)
 
 
 
