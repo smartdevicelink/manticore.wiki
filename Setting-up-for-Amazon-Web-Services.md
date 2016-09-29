@@ -38,7 +38,7 @@ server {
 
 ## Start the client agents
 
-SSH into the larger machine and set up client agents to connect to the server agents!
+SSH into the other machine and set up client agents to connect to the server agents!
 
 ```
 # Send the stream logs to a file and run the processes in the background.
