@@ -75,7 +75,7 @@ sudo service docker start
 
 ## Set up Nginx
 
-Next, we need Nginx in order to route clients to Manticore's web app and to cores and hmis. Manticore will actually set up Nginx config files for us! All we need to do is to give ownership of /etc/nginx/conf.d to the user running Manticore so that it can write freely to that folder. Also, make sure nginx is running
+Next, we need Nginx in order to route clients to Manticore's web app and to cores and hmis. Manticore will actually set up Nginx config files for us! All we need to do is to give ownership of /etc/nginx/conf.d to the user running Manticore so that it can write freely to that folder. Also, make sure nginx is installed and running.
 
 ```
 sudo yum install nginx
@@ -83,3 +83,4 @@ sudo chown -R ec2-user:ec2-user /etc/nginx/conf.d
 sudo service nginx start
 ```
 
+[[Now we are ready to start Manticore|Starting Manticore]]
