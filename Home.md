@@ -13,3 +13,5 @@ It is recommended you follow these in order
 [[Jobs|Jobs]]
 
 [[Setting up for Amazon Web Services|Setting up for Amazon Web Services]]
+
+[[Starting Manticore|Starting Manticore]]
