@@ -6,15 +6,14 @@ I will still only launch one server agent of Consul and Nomad, but you should ha
 
 ## Setup the EC2 Instance
 In case you are unsure of a starting point, here are the following I've used for development:
-*  The image I will use is the Amazon Linux AMI.
-*  I'll use the t2.micro for the one with the server agents and the t2.medium for the one with the client agents
+*  The image I will use is the Amazon Linux AMI
 *  8 GB storage for server agent machine and 12 GB storage for client agent machine
 *  Both will have a custom security group with the following inbound rules:
     *  SSH on port 22
-    *  Custom TCP on ports 8400, 8500, 8600, 4646-4648, 8300-8302
+    *  Custom TCP on ports 8400, 8500, 8600, 4646-4648, and 8300-8302, and only traffic inside the network can communicate over these ports
+    *  Custom TCP on port 3000, and traffic from anywhere can access this port. This is how users access Manticore's web page
 
-The ports exposed are for consul and nomad to communicate with each other across machines in the same network.
-It's important they are part of the same security group so that communication can happen. Also, make sure that nobody outside the network can interact with Consul and Nomad, except for you when you need to SSH into the machines.
+Most of the ports are for Consul and Nomad to communicate with each other across machines in the same network.
 
 ## Start the server agents
 
