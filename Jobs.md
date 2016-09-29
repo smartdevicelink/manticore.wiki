@@ -6,6 +6,8 @@ These job files can get _really_ large, especially with Manticore. That's why th
 
 Because we are running this under Nomad, Nomad actually passes in some helpful environment variables to our container once it starts up. You can see the full list of variables it passes [[here|https://www.nomadproject.io/docs/jobspec/interpreted.html]], but we only need stuff like the IP of the host machine in order to contact the local agents. 
 
+**Note: You need to have Docker installed on the machine with the client agents in order to schedule Docker jobs**
+
 Now you should try running the job file. It's in the root directory of this project. The image is already on the Docker hub as crokita/manticore-job-creator, but you could also build your own image using this Dockerfile and then pushing it to your own account. Either way, make sure an image for this project exists and then run job-creator.nomad at the root directory of this project as a job using the following command:
 
 ```nomad run -address=http://<ip>:4646 job-creator.nomad```
