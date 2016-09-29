@@ -15,6 +15,6 @@ There are several problems in managing many applications that can talk to each o
   * A key value store that helps the service discovery program store information about the apps it detects
 
 These types of programs are extremely difficult to write, which is why Manticore relies on two other programs.  
-These programs are Nomad (scheduler) and Consul (service discovery and key value store). They are powerful when combined and allow the possibility of cores and hmis communicating. However, there is still plenty of work to set them up and extra code necessary.
+These programs are Nomad (scheduler) and Consul (service discovery and key value store). They are powerful when combined and allow the possibility of cores and hmis communicating. However, there is still plenty of work to do in order to have cores and hmis communicating with each other.
 
 [[Here is an overview of the design of Manticore.|Architecture]]
