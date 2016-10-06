@@ -14,6 +14,10 @@ HTTP_PORT=4000
 # Whether to turn Nginx off for local development so you can connect directly to your instance
 # of core/HMI. This means you also need to directly connect to the web app. Defaults to false. 
 NGINX_OFF=true
+# The logging level for Manticore. Outputs logs in the root level of Manticore as manticore.log
+# Not setting it defaults to printing info and error logs. Setting it to "PRODUCTION" logs only errors.
+# Setting it to "DEBUG" logs debug, info, and error logs
+NODE_LOGS=DEBUG
 ```
 
 While in the server folder, type the following to install dependencies and start the module
