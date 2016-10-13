@@ -3,8 +3,8 @@ Manticore needs some environment variables before it can function properly. Mant
 
 Here are the following env variables you need. Replace the values below with what you need
 ```
-# IP of the local consul client agent
-CONSUL_IP=127.0.0.1
+# IP of the local consul and nomad client agent
+CLIENT_AGENT_IP=127.0.0.1
 # The address and route of the service which is supposed to send the connection information to the user
 POST_CONNECTION_ADDR=127.0.0.1:3000/v1/address
 # The name of your domain that you use to direct users to local ip addresses of cores and hmis
