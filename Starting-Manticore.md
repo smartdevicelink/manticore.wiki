@@ -97,6 +97,7 @@ http {
     # bunch of stuff here...
 }
 ```
+Make sure Manticore can write to /etc/nginx/tcp.d
 
 Manticore is now accessible outside the internal network once it sets up the Nginx file and reloads Nginx. Your web app will be located at ```<DOMAIN_NAME>:3000```. The HTTP_PORT variable doesn't really matter, as Nginx will route the user from that external location to Manticore's port anyway.
 
