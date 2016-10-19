@@ -95,6 +95,7 @@ stream {
 
 http {
     # bunch of stuff here...
+    include /etc/nginx/conf.d/*conf;
 }
 ```
 Make sure Manticore can write to /etc/nginx/tcp.d
