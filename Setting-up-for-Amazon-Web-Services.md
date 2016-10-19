@@ -8,7 +8,6 @@ I will still only launch one server agent of Consul and Nomad, but you should ha
 ## Setup the EC2 Instance
 In case you are unsure of a starting point, here are the following I've used for development:
 *  The image I will use is the Amazon Linux AMI
-*  8 GB storage for server agent machine and 12 GB storage for client agent machine
 *  Both will have a custom security group with the following inbound rules:
     *  SSH on port 22
     *  Custom TCP on ports 8400, 8500, 8600, 4646-4648, and 8300-8302, and only traffic inside the network can communicate over these ports
