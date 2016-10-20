@@ -43,6 +43,8 @@ source ~/.bash_profile
 Now do ```nvm ls-remote``` to see available versions and run ```nvm install <version string>```
 
 
+## Start Manticore
+
 While in the server folder, type the following to install dependencies and start the module.
 ```
 npm install
