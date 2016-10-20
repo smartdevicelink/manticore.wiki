@@ -122,7 +122,8 @@ cp objs/nginx /usr/sbin/nginx
 cd ../../
 rm -rf nginx-tmp
 ```
-Chances are likely that when you run ```sudo service nginx start``` that you will encounter an error like this: ```Starting nginx: nginx: [emerg] the INET6 sockets are not supported on this platform in "[::]:80" of the "listen" directive in /etc/nginx/nginx.conf:42```. All you have to do is remove the 42nd line in nginx.conf and then try starting Nginx again. It should look like this: ```listen       [::]:80 default_server;```. You should get an OK after starting Nginx.
+Chances are likely that when you run ```sudo service nginx start``` that you will encounter an error like this: ```Starting nginx: nginx: [emerg] the INET6 sockets are not supported on this platform in "[::]:80" of the "listen" directive in /etc/nginx/nginx.conf:42```. All you have to do is remove the 42nd line in nginx.conf and then try starting Nginx again. It should look like this: ```listen       [::]:80 default_server;```. 
+There may also be writing errors when starting Manticore. Make sure the directory ```/etc/nginx/logs``` exists. You should get an OK after starting Nginx.
 
 Nginx needs to be installed on the same machine and Manticore will use sudo to reload nginx. Using the sudo command shouldn't be a problem if using an Amazon EC2 instance. Also, you need a domain name that Manticore can use in order to set up custom external urls.
 
