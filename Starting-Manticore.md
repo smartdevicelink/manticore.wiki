@@ -90,6 +90,7 @@ events {
 
 tcp {
     include /etc/nginx/tcp.d/*.conf;
+    access_log  /var/log/nginx/access.log  main;
 }
 
 http {
