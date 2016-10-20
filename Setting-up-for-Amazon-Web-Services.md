@@ -11,7 +11,7 @@ In case you are unsure of a starting point, here are the following I've used for
 *  Both will have a custom security group with the following inbound rules:
     *  SSH on port 22
     *  Custom TCP on ports 8400, 8500, 8600, 4646-4648, and 8300-8302, and only traffic inside the network can communicate over these ports
-    *  Custom TCP on port 3000, and traffic from anywhere can access this port. This is how users access Manticore's web page
+    *  Custom TCP on port 3000 and 3001, and traffic from anywhere can access this port. This is how users access Manticore's web page and SDL connect their app through TCP.
 
 Most of the ports are for Consul and Nomad to communicate with each other across machines in the same network.
 
