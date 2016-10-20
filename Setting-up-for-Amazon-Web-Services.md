@@ -74,9 +74,7 @@ sudo service docker start
 
 ## Set up Nginx
 
-Next, we need Nginx in order to route clients to Manticore's web app and to cores and hmis. Unfortunately, we cannot just install Nginx normally because TCP proxying is not enabled in the free version of Nginx. This means we need to build Nginx with TCP proxying enabled. There is an official module and a community-made module for this task. We will be using the community-made module because it has the ability to redirect users who specify a subdomain (ex. g9aqh843.manticore.io) so that only one port needs to be opened. With the official module Nginx has to open up a new port for every TCP connection.
-
-The script below is what you should use to install and build it.
+This may be the most confusing part of the process. We need Nginx in order to route clients to Manticore's web app and to cores and hmis. Unfortunately, we cannot just install Nginx normally because TCP proxying is not enabled in the free version of Nginx by default. This means we need to build Nginx with TCP proxying enabled. The problem is if we build and install Nginx on our own then we don't get the nice setup with yum installing nginx for us where service scripts are set up so we can simply type ```sudo service nginx reload``` to reload configuration files. In order to get what we want, we will first install nginx through yum, and then replace the nginx binary with our custom-built version. The script below will take care of the majority of this process for you.
 ```
 #run me as sudo please!
 #script partially from https://deepstream.io/tutorials/integrations/other-nginx/other-nginx.html
@@ -93,14 +91,14 @@ cd nginx-tmp
 
 #download the module for tcp proxying and nginx
 git clone http://github.com/yaoweibin/nginx_tcp_proxy_module.git
-wget http://nginx.org/download/nginx-1.10.2.tar.gz
-tar zxf nginx-1.10.2.tar.gz
+wget http://nginx.org/download/nginx-1.10.1.tar.gz
+tar zxf nginx-1.10.1.tar.gz
 
 #download openssl
 wget https://www.openssl.org/source/openssl-1.0.2j.tar.gz
 tar zxf openssl-1.0.2j.tar.gz
 
-cd nginx-1.10.2
+cd nginx-1.10.1
 patch -p1 < ../nginx_tcp_proxy_module/tcp_1_8.patch
 #enable nginx module. remove unnecessary modules to prevent installing libraries. add the openssl library otherwise this won't work
 ./configure \
@@ -108,22 +106,24 @@ patch -p1 < ../nginx_tcp_proxy_module/tcp_1_8.patch
   --without-http_rewrite_module \
   --without-http_gzip_module \
   --with-openssl=../openssl-1.0.2j \
-  --prefix=/etc \
+  --prefix=/etc/nginx \
   --sbin-path=/usr/sbin/nginx \
   --conf-path=/etc/nginx/nginx.conf \
   --pid-path=/var/run/nginx.pid \
   --error-log-path=/var/log/nginx/error.log \
   --http-log-path=/var/log/nginx/access.log
 
-#build and install
+#build. then replace the yum-installed nginx with our custom-built one
 make
-make install
+rm /usr/sbin/nginx
+cp objs/nginx /usr/sbin/nginx
 
 #remove tmp directory
 cd ../../
 rm -rf nginx-tmp
 ```
+Chances are likely that when you run ```sudo service nginx start``` that you will encounter an error like this: ```Starting nginx: nginx: [emerg] the INET6 sockets are not supported on this platform in "[::]:80" of the "listen" directive in /etc/nginx/nginx.conf:42```. All you have to do is remove the 42nd line in nginx.conf and then try starting Nginx again. It should look like this: ```listen       [::]:80 default_server;```. You should get an OK after starting Nginx.
 
-The app needs write permission to /etc/nginx/conf.d and /etc/nginx/tcp.d in order to write the appropriate Nginx configuration file. Furthermore, nginx needs to be installed on the same machine and Manticore will use sudo to reload nginx. Using the sudo command shouldn't be a problem if using an Amazon EC2 instance. Finally, you need a domain name that Manticore can use in order to set up custom external urls.
+Nginx needs to be installed on the same machine and Manticore will use sudo to reload nginx. Using the sudo command shouldn't be a problem if using an Amazon EC2 instance. Also, you need a domain name that Manticore can use in order to set up custom external urls.
 
 [[Now we are ready to start Manticore|Starting Manticore]]
