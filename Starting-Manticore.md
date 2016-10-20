@@ -46,53 +46,7 @@ You will use the internal urls in order to SDL connect your app and connect to t
 
 
 ## Starting Manticore with Nginx
-
-Because TCP routing isn't enabled in Nginx by default you have to rebuild Nginx so that it is enabled. The script below is what you should use to install and build it.
-```
-#run me as sudo please!
-#script partially from https://deepstream.io/tutorials/integrations/other-nginx/other-nginx.html
-#install gcc to compile nginx, and patch to add the nginx module's patch file contents to nginx
-yum update
-yum install gcc
-yum install patch
-
-#use a directory to store the downloads and delete later
-mkdir nginx-tmp
-cd nginx-tmp
-
-#download the module for tcp proxying and nginx
-git clone http://github.com/yaoweibin/nginx_tcp_proxy_module.git
-wget http://nginx.org/download/nginx-1.10.2.tar.gz
-tar zxf nginx-1.10.2.tar.gz
-
-#download openssl
-wget https://www.openssl.org/source/openssl-1.0.2j.tar.gz
-tar zxf openssl-1.0.2j.tar.gz
-
-cd nginx-1.10.2
-patch -p1 < ../nginx_tcp_proxy_module/tcp_1_8.patch
-#enable nginx module. remove unnecessary modules to prevent installing libraries. add the openssl library otherwise this won't work
-./configure \
-  --add-module=../nginx_tcp_proxy_module \
-  --without-http_rewrite_module \
-  --without-http_gzip_module \
-  --with-openssl=../openssl-1.0.2j \
-  --prefix=/etc \
-  --sbin-path=/usr/sbin/nginx \
-  --conf-path=/etc/nginx/nginx.conf \
-  --pid-path=/var/run/nginx.pid \
-  --error-log-path=/var/log/nginx/error.log \
-  --http-log-path=/var/log/nginx/access.log
-
-#build and install
-make
-make install
-
-#remove tmp directory
-cd ../../
-rm -rf nginx-tmp
-```
-Furthermore, you need to use a tcp directive instead of the http directive for the Nginx configuration. This means you have to go to where Nginx loads the main .conf file (usually in /etc/nginx/nginx.conf) and make a tcp directive, and inside the block you make an include to the directory located at NGINX_TCP_DIRECTORY.
+You need to use a tcp directive instead of the http directive for the Nginx configuration. This means you have to go to where Nginx loads the main .conf file (usually in /etc/nginx/nginx.conf) and make a tcp directive, and inside the block you make an include to the directory located at NGINX_TCP_DIRECTORY.
 
 Using the environment variables NGINX_TCP_DIRECTORY=/etc/nginx/tcp.d and NGINX_MAIN_DIRECTORY=/etc/nginx/conf.d edit the /etc/nginx/nginx.conf file like so:
 ```
