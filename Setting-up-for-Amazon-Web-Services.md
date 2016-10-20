@@ -17,7 +17,7 @@ Most of the ports are for Consul and Nomad to communicate with each other across
 
 ## Start the server agents
 
-Once the two machines have started up SSH into the smaller instance and run the consul and nomad server agents. 
+Once the two machines have started up SSH into the smaller instance and download the binaries [[here|https://www.consul.io/intro/index.html]] and [[here|https://www.nomadproject.io/intro/getting-started/running.html]]. Then, run the consul and nomad server agents. 
 ```
 # Send the stream logs to a file and run the processes in the background.
 sudo consul agent -server -data-dir="/tmp/consul" -node=consul-server -bind=<machine's ip> -bootstrap-expect 1 >> /var/log/consul/output.log &
