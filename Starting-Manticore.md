@@ -9,7 +9,7 @@ CLIENT_AGENT_IP=127.0.0.1
 POST_CONNECTION_ADDR=127.0.0.1:3000/v1/address
 # The name of your domain that you use to direct users to local ip addresses of cores and hmis
 DOMAIN_NAME=manticore.mydomain.com
-# Port of the web server
+# Port of the web server. Doesn't matter what it is, really
 HTTP_PORT=4000
 # The port Nginx opens for web traffic. This means Manticore's webpage will be on this port
 NGINX_HTTP_LISTEN=3000
