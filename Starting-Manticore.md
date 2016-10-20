@@ -11,6 +11,10 @@ POST_CONNECTION_ADDR=127.0.0.1:3000/v1/address
 DOMAIN_NAME=manticore.mydomain.com
 # Port of the web server
 HTTP_PORT=4000
+# The port Nginx opens for web traffic. This means Manticore's webpage will be on this port
+NGINX_HTTP_LISTEN=3000
+# The port Nginx opens for TCP traffic
+NGINX_TCP_LISTEN=3001
 # Whether to turn Nginx off for local development so you can connect directly to your instance
 # of core/HMI. This means you also need to directly connect to the web app. Defaults to false. 
 NGINX_OFF=true
