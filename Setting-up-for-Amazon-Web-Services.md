@@ -84,6 +84,7 @@ The script below is what you should use to install and build it.
 yum update
 yum install gcc
 yum install patch
+yum install git
 
 #use a directory to store the downloads and delete later
 mkdir nginx-tmp
