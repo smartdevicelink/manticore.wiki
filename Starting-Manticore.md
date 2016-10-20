@@ -79,6 +79,8 @@ http {
     include /etc/nginx/conf.d/*.conf;
 }
 ```
+The app needs write permission to /etc/nginx/conf.d and /etc/nginx/tcp.d in order to write the appropriate Nginx configuration file.
+
 Manticore is now accessible outside the internal network once it sets up the Nginx file and reloads Nginx. Your web app will be located at ```<DOMAIN_NAME>:3000```. The HTTP_PORT variable doesn't really matter, as Nginx will route the user from that external location to Manticore's port anyway.
 
 You will use the external urls in order to SDL connect your app and connect to the HMI.
