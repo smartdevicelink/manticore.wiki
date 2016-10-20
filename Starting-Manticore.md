@@ -32,6 +32,8 @@ NGINX_TCP_DIRECTORY=/etc/nginx/tcp.d
 NODE_LOGS=DEBUG
 ```
 
+Note that if you change NGINX_HTTP_LISTEN and NGINX_TCP_LISTEN that you will have to modify the security group for this EC2 instance so that the ports are open to the public.
+
 ## Installing Nodejs and NPM
 You need Nodejs and NPM in order to install Nodejs packages and start Manticore. Here are the instructions for installing NVM, which can easily install different version of Nodejs for you.
 
