@@ -74,12 +74,54 @@ sudo service docker start
 
 ## Set up Nginx
 
-Next, we need Nginx in order to route clients to Manticore's web app and to cores and hmis. Manticore will actually set up Nginx config files for us! All we need to do is to give ownership of /etc/nginx/conf.d to the user running Manticore so that it can write freely to that folder. Also, make sure nginx is installed and running.
+Next, we need Nginx in order to route clients to Manticore's web app and to cores and hmis. Unfortunately, we cannot just install Nginx normally because TCP proxying is not enabled in the free version of Nginx. This means we need to build Nginx with TCP proxying enabled. There is an official module and a community-made module for this task. We will be using the community-made module because it has the ability to redirect users who specify a subdomain (ex. g9aqh843.manticore.io) so that only one port needs to be opened. With the official module Nginx has to open up a new port for every TCP connection.
 
+The script below is what you should use to install and build it.
 ```
-sudo yum install nginx
-sudo chown -R ec2-user:ec2-user /etc/nginx/conf.d
-sudo service nginx start
+#run me as sudo please!
+#script partially from https://deepstream.io/tutorials/integrations/other-nginx/other-nginx.html
+#install gcc to compile nginx, and patch to add the nginx module's patch file contents to nginx
+yum update
+yum install gcc
+yum install patch
+
+#use a directory to store the downloads and delete later
+mkdir nginx-tmp
+cd nginx-tmp
+
+#download the module for tcp proxying and nginx
+git clone http://github.com/yaoweibin/nginx_tcp_proxy_module.git
+wget http://nginx.org/download/nginx-1.10.2.tar.gz
+tar zxf nginx-1.10.2.tar.gz
+
+#download openssl
+wget https://www.openssl.org/source/openssl-1.0.2j.tar.gz
+tar zxf openssl-1.0.2j.tar.gz
+
+cd nginx-1.10.2
+patch -p1 < ../nginx_tcp_proxy_module/tcp_1_8.patch
+#enable nginx module. remove unnecessary modules to prevent installing libraries. add the openssl library otherwise this won't work
+./configure \
+  --add-module=../nginx_tcp_proxy_module \
+  --without-http_rewrite_module \
+  --without-http_gzip_module \
+  --with-openssl=../openssl-1.0.2j \
+  --prefix=/etc \
+  --sbin-path=/usr/sbin/nginx \
+  --conf-path=/etc/nginx/nginx.conf \
+  --pid-path=/var/run/nginx.pid \
+  --error-log-path=/var/log/nginx/error.log \
+  --http-log-path=/var/log/nginx/access.log
+
+#build and install
+make
+make install
+
+#remove tmp directory
+cd ../../
+rm -rf nginx-tmp
 ```
+
+The app needs write permission to /etc/nginx/conf.d and /etc/nginx/tcp.d in order to write the appropriate Nginx configuration file. Furthermore, nginx needs to be installed on the same machine and Manticore will use sudo to reload nginx. Using the sudo command shouldn't be a problem if using an Amazon EC2 instance. Finally, you need a domain name that Manticore can use in order to set up custom external urls.
 
 [[Now we are ready to start Manticore|Starting Manticore]]
