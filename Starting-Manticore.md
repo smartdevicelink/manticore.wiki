@@ -47,7 +47,7 @@ Now do ```nvm ls-remote``` to see available versions and run
 ```
 nvm install <version string>
 nvm use <version string>
-
+nvm alias default <version string>
 ```
 
 
