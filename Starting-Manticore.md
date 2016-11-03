@@ -56,11 +56,11 @@ If you just want to test Manticore and don't need the routing capabilities of HA
 
 Recall the simplified Manticore model [[here|Architecture]]. If you switch off the HAProxy flag then it basically turns into this:
 
-![Manticore No Nginx Model](https://i.imgsafe.org/40491d09c3.png)
+![Manticore No HAProxy Model](https://i.imgsafe.org/b84e9da997.png)
 
 You will use the internal urls in order to SDL connect your app and connect to the HMI.
 
-## Starting Manticore with Nginx
+## Starting Manticore with HAProxy
 
 Manticore will be accessible outside the internal network once it sets up the HAProxy file and reloads HAProxy. Your web app will be located at ```<DOMAIN_NAME>:3000```. The HTTP_PORT variable doesn't really matter, as HAProxy will route the user from that external location to Manticore's port anyway.
 
