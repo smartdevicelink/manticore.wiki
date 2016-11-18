@@ -104,7 +104,7 @@ nvm alias default <version string>
 
 ## Setting up consul-template
 
-This is the last component you need. consul-template has the responsibility of using Consul to generate the HAProxy configuration file. You will need consul-template running on every machine with HAProxy and Manticore. 
+This is the last component you need. You can download it [[here|https://releases.hashicorp.com/consul-template/]]. consul-template has the responsibility of using Consul to generate the HAProxy configuration file. You will need consul-template running on every machine with HAProxy and Manticore. 
 The template for HAProxy is already set up for you in /consul-template/haproxy.tmpl. In order to run it you should make an HCL file similar to the following.
 
 ```
