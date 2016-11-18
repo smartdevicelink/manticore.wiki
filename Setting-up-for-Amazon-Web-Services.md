@@ -5,7 +5,7 @@ It would be really nice if this can be set up on AWS because it makes starting n
 I will still only launch one server agent of Consul and Nomad, but you should have 3 or 5 of each in production. The server agents will be on one EC2 instance and the client agents will be on another.
 
 
-## Setup the EC2 Instance
+## Setup the EC2 instance
 In case you are unsure of a starting point, here are the following I've used for development:
 *  The image I will use is the Amazon Linux AMI
 *  Both will have a custom security group with the following inbound rules:
@@ -86,8 +86,38 @@ HAProxy makes setup very simple. Install HAProxy like so:
 yum install haproxy
 ```
 
-You will also need to give ownership of /etc/haproxy/ and the files within it to ec2-user so that when Manticore runs it has write access to that directory
+## Setting up consul-template
 
-HAProxy needs to be installed on the same machine and Manticore will use sudo to reload HAProxy. Using the sudo command shouldn't be a problem if using an Amazon EC2 instance. Also, you need a domain name that Manticore can use in order to set up custom external urls.
+This is the last component you need. consul-template has the responsibility of using Consul to generate the HAProxy configuration file. You will need consul-template running on every machine with HAProxy and Manticore. 
+The template for HAProxy is already set up for you in /consul-template/haproxy.tmpl. In order to run it you should make an HCL file similar to the following.
+
+```
+consul = "<IP of your local client agent>:8500"
+
+template {
+    # source is the location of Manticore's haproxy template
+    source = "/home/ec2-user/manticore/consul-template/haproxy.tmpl"
+    # destination is where the template will render. you will likely use the location below
+    destination = "/etc/haproxy/haproxy.cfg"
+    # the command to execute when the configuration file is updated. reload haproxy
+    command = "sudo service haproxy reload"
+
+    # this is REALLY important. you want to limit the number of times haproxy reloads
+    # or else race conditions with processes can start happening which lead to processes staying around forever
+    # and messing up everything. a minimum limit of 1 second should be good enough.
+    wait = "1s:3s"
+}
+```
+
+Run consul-template in the background:
+```
+sudo consul-template -config <location of the HCL file you made above> &
+```
+
+You may need to give ownership of /etc/haproxy/ and the configuration file within depending on how you run consul-template
+
+## Domain names
+You need a domain name that Manticore can use in order to set up custom external urls. This may involve using Route 53 to get a domain name. This guide will not cover how to get one. 
+
 
 [[Now we are ready to start Manticore|Starting Manticore]]
