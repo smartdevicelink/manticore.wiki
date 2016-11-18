@@ -48,6 +48,8 @@ sudo consul agent -data-dir="/tmp/consul" -node=consul-client-A -bind=<machine's
 sudo nomad agent -config client.hcl >> /var/log/nomad/output.log &
 ```
 
+We need some extra configuration for the Manticore webapp. Manticore is designed to run on just a couple machines. In order to determine which machines to run on, Manticore expects the client agent that is compatible to have a meta tag of "manticore" with the value "true". The core and hmi jobs expect the client agent to have a meta tag of "core". Because we are running everything on one machine this client agent should have both tags.
+
 The client.hcl file:
 ```
 bind_addr="<machine's ip>"
