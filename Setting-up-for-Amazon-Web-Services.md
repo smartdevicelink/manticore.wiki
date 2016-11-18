@@ -59,6 +59,10 @@ consul {
 client {
     enabled = true
     servers = ["<ip of consul server agent>:4647"]
+    meta {
+        "manticore" = true
+        "core" = true
+    }
 }
 ```
 
