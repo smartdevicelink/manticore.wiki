@@ -86,6 +86,22 @@ HAProxy makes setup very simple. Install HAProxy like so:
 yum install haproxy
 ```
 
+## Installing Nodejs and NPM
+You need Nodejs and NPM in order to install Nodejs packages and start Manticore. Here are the instructions for installing NVM, which can easily install different version of Nodejs for you.
+
+```
+# See https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-a-centos-7-server
+curl https://raw.githubusercontent.com/creationix/nvm/v0.13.1/install.sh | bash
+source ~/.bash_profile
+```
+Now do ```nvm ls-remote``` to see available versions and run 
+
+```
+nvm install <version string>
+nvm use <version string>
+nvm alias default <version string>
+```
+
 ## Setting up consul-template
 
 This is the last component you need. consul-template has the responsibility of using Consul to generate the HAProxy configuration file. You will need consul-template running on every machine with HAProxy and Manticore. 
