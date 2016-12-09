@@ -71,3 +71,11 @@ You will use the internal urls in order to SDL connect your app and connect to t
 Manticore will be accessible outside the internal network once it sets up the HAProxy file and reloads HAProxy. Your web app will be located at ```<DOMAIN_NAME>:3000```. The HTTP_PORT variable doesn't really matter, as HAProxy will route the user from that external location to Manticore's port anyway.
 
 You will use the external urls in order to SDL connect your app and connect to the HMI.
+
+## Increasing the speed of running Docker containers
+
+When Manticore receives a request to create a new core or HMI, it will pull the appropriate images down from docker hub every time. If you want to make the creation of these containers super fast, pull the images down beforehand to the machines that will be running them. For example, the following are the images for core and the generic hmi:
+```
+docker pull crokita/discovery-core:master
+docker pull crokita/discovery-generic-hmi:master
+```
