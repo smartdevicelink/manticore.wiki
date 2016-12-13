@@ -74,8 +74,12 @@ You will use the external urls in order to SDL connect your app and connect to t
 
 ## Increasing the speed of running Docker containers
 
-When Manticore receives a request to create a new core or HMI, it will pull the appropriate images down from docker hub every time. If you want to make the creation of these containers super fast, pull the images down beforehand to the machines that will be running them. For example, the following are the images for core and the generic hmi:
+When Manticore receives a request to create a new core or HMI, it will pull the appropriate images down from docker hub every time because it removes the images when they're done being used. If you want to make the creation of these containers super fast, add the following option for your Nomad client agent running core and hmi in your hcl file:
 ```
-docker pull crokita/discovery-core:master
-docker pull crokita/discovery-generic-hmi:master
+client {
+  options = {
+    "docker.cleanup.image" = "false"
+  }
+}
+
 ```
