@@ -83,3 +83,5 @@ client {
 }
 
 ```
+
+[[The next article has some stats about the resources consumed|Resource Consumption Data]]
