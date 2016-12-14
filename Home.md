@@ -15,3 +15,5 @@ It is recommended you follow these in order
 [[Setting up for Amazon Web Services|Setting up for Amazon Web Services]]
 
 [[Starting Manticore|Starting Manticore]]
+
+[[Resource Consumption Data|Resource Consumption Data]]
