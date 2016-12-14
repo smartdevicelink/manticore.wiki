@@ -8,7 +8,7 @@ The following data describes the amount of resources that Core, HMI and Manticor
 |Generic HMI|40 |70 |1  |30 |10 |
 
 ## Amazon Container Limits
-It is recommended to use a t2.micro instance solely for running cores and HMIs
+It is recommended to use a t2.micro instance solely for running cores and HMIs.
 Here are some tests done using the following images
 
 ### t2.micro, 12 GB storage, 1 GB memory
