@@ -10,7 +10,7 @@ In case you are unsure of a starting point, here are the following I've used for
 *  The image I will use is the Amazon Linux AMI
 *  Both will have a custom security group with the following inbound rules:
     *  SSH on port 22
-    *  Custom TCP on ports 8400, 8500, 8600, 4646-4648, and 8300-8302, and only traffic inside the network can communicate over these ports
+    *  Custom TCP on ports 8400, 8500, 8600, 4646-4648, 8300-8302, and 20000, 60000, and only traffic inside the network can communicate over these ports
     *  Custom TCP on port 3000, and traffic from anywhere can access this port. This is how users access Manticore's web page.
     *  Custom TCP on a port range that the machine does not use. This range will be used to open up ports for TCP connections from the SDL app to core
 
