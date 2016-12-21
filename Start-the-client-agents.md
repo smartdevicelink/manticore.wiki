@@ -50,6 +50,11 @@ client {
     # A list of Nomad servers to connect to. You only need one running server for this to work
     # Keep port 4647, but replace with the IP of the Nomad server
     servers = ["127.0.0.1:4647"] 
+    # Manticore checks the meta data of a client agent if it can place manticore/core/hmi there
+    meta {
+        "manticore" = true
+        "core" = true
+    }
 }
 
 ports {
