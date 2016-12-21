@@ -91,7 +91,8 @@ You need Nodejs and NPM in order to install Nodejs packages and start Manticore.
 
 ```
 # See https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-a-centos-7-server
-curl https://raw.githubusercontent.com/creationix/nvm/v0.13.1/install.sh | bash
+curl -sL https://raw.githubusercontent.com/creationix/nvm/v0.31.0/install.sh -o install_nvm.sh
+bash install_nvm.sh
 source ~/.bash_profile
 ```
 Now do ```nvm ls-remote``` to see available versions and run 
