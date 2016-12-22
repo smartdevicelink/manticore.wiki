@@ -9,8 +9,6 @@ Here are the following variables you need. Replace the values below with what yo
 ```
 # IP of the local consul and nomad client agent
 CLIENT_AGENT_IP=127.0.0.1
-# The address and route of the service which is supposed to send the connection information to the user
-POST_CONNECTION_ADDR=127.0.0.1:3000/v1/address
 # Port of the web server. Doesn't matter what it is, really
 HTTP_PORT=4000
 # The logging level for Manticore. Outputs logs in the root level of Manticore as manticore.log
