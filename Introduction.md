@@ -6,9 +6,6 @@ If you are interested in achieving any of the following then setting up this pro
   * You are expecting many people to want to have access to core and hmi at the same time
   * You want to host this on your machines
 
-This project is still very newly created and so the functionality is not quite there yet.  
-More updates are expected soon.
-
 There are several problems in managing many applications that can talk to each other. The applications in our case are sdl core and any hmi that connects to core. We basically need the following:
   * A scheduler, which is responsible for running and managing applications on multiple machines
   * Service discovery, which is responsible for detecting and informing other services of these applications
