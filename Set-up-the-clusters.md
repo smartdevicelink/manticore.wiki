@@ -8,6 +8,9 @@ I'm using an Ubuntu 16.04 machine on my computer to install Consul and Nomad. Do
 
 It would also help if you add the binaries to your path.
 
+## WARNING
+**Until further notice, please use Consul version v0.7.1 and Nomad version v0.5.0. Expected functionality of Manticore breaks under the newer versions and it is currently unknown why. Investigation will begin in January 2017.**
+
 ## Start the Consul server agent
 Now it's time to start the Consul server. Here is the magic command:  
 ```consul agent -server -data-dir="/tmp/consul" -node=agent-one -bind=127.0.0.1 -bootstrap-expect 1```
