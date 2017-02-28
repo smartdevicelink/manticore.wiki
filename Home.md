@@ -1,6 +1,9 @@
-## The Manticore Guide
+# The Manticore Guide
 
-This is an attempt to illustrate all the decisions that went behind Manticore and explain what my recommendations are to those who wish to use Manticore in their own environment.
+This is an attempt to explain all the decisions and logic that went behind Manticore and to explain what my recommendations are to those who wish to use Manticore in their own environment. 
+
+## How to Setup Manticore
+Learn how to setup Manticore on some AWS EC2 machines
 
 [[The Problem|The Problem]]
 
@@ -15,3 +18,7 @@ This is an attempt to illustrate all the decisions that went behind Manticore an
 [[Starting Manticore|Starting Manticore]]
 
 [[Resource Consumption Data|Resource Consumption Data]]
+
+## Manticore Internals
+Learn how the web application works, from APIs to file structure to complex logic and algorithms.
+ 
