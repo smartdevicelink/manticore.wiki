@@ -1,9 +1,3 @@
-[[Starting Manticore|Starting Manticore]]
-
-[[Resource Consumption Data|Resource Consumption Data]]
-
----
-
 ## The Manticore Guide
 
 This is an attempt to illustrate all the decisions that went behind Manticore and explain what my recommendations are to those who wish to use Manticore in their own environment.
@@ -17,3 +11,7 @@ This is an attempt to illustrate all the decisions that went behind Manticore an
 [[Start the client agents|Start the client agents]]
 
 [[Finishing set up|Finishing set up]]
+
+[[Starting Manticore|Starting Manticore]]
+
+[[Resource Consumption Data|Resource Consumption Data]]
