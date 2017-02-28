@@ -1,14 +1,29 @@
-For demonstration purposes only, the architecture I will be using for this guide will be relatively simple. There is still lots of setup involved.
+## Architecture
+I will illustrate some recommendations for running Manticore, from development to staging to production. I won't go into specifics on how you would actually set it up in this section.
 
-![Manticore Simplified Model](https://i.imgsafe.org/b84e98804d.png)
+### Development Locally
+In this example, a developer only needs two virtual machines running on their computer. I must warn that both Consul and Nomad _highly_ recommend running either 3 or 5 Consul and Nomad server agents, but since this is just development we can get away with running just one of each. Both binaries of Consul and Nomad can run in server or client mode. 
 
-The user connects to a Manticore web app (that's what this project is) through HAProxy. The user can then request for a core and hmi through the web app. At this point Manticore uses the local Nomad and Consul client agents to talk to the Nomad and Consul servers to start core and hmi. Eventually Nomad schedules jobs to start them, and when Consul detects the services, Manticore configures HAProxy so that the user can access the internal addresses of where core and hmi are. Manticore will send the relevant connection information back. 
+* Assign one machine to be running a Consul and Nomad server agent
+* Configure the Nomad server to connect to the Consul server. If the servers are on the same machine then nothing needs to be done here
+* Assign the other machine to run a Consul and Nomad client agent, binding to the address of the host
+* Command the Consul client agent to connect to the Consul server
 
-Note that since Manticore is designed to be completely distributed, you can have any number of EC2 Instances running HAProxy and Manticore all accessible through an Amazon ELB. You can also have any number of EC2 Instances running the Nomad and Consul servers since those servers are also designed to communicate across machines.
+Following these steps, you should have a machine with agents that can connect to the Consul and Nomad servers, and you will get both scheduling and service discovery abilities as a consequence.
 
-For those curious, here is the model more suited for serious business.
+For reference, here is what that would look like when Manticore is running and sdl_core and sdl_hmi instances are also running:
 
-![Manticore Production Model](https://i.imgsafe.org/b84ea1e8d1.png)
+![Manticore Development Mode](https://i.imgsafe.org/5c6b6cdbe1.png)
 
+### Development with HAProxy enabled
+There is not much difference here. Have the same setup as above, but now install consul-template and HAProxy on the machine with the client agents. There is configuration involved, but that will be explained later. consul-template will use the local client agent to get data from the KV store once Manticore populates the KV store with data.
 
-[[Check out how to set up a simple Consul and Nomad cluster next.|Set up the clusters]]
+![Manticore Development HAProxy Mode](https://i.imgsafe.org/5cd61ca6b3.png)
+
+### Staging/Production Mode (For limited budget)
+Consul and Nomad will need more than one server each for serious use. But, for those with a limited AWS budget, this is my recommendation. Continue combining the Consul and Nomad server agents in one machine, and make three machines each with these server agents combined inside. Have an additional machine with the client agents just like before. The difference is that this machine will _only_ run the Manticore web app docker container. Now you can have a cluster of very small instances (ex. t2.micro) that are specifically designed to run sdl_core and sdl_hmi instances, and you can define scaling options for these small instances.
+
+![Manticore Development HAProxy Mode](https://i.imgsafe.org/5d17b0b41f.png)
+
+### Staging/Production Mode (Maximum Power)
+This next image should be pretty self-explanatory.
