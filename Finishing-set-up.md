@@ -1,6 +1,5 @@
 ## Configuring the EC2 instance
 In case you are unsure of a starting point, here are the following I've used for development:
-*  The image I use is the Amazon Linux AMI
 *  Both machines will have a custom security group with the following inbound rules:
     *  SSH on port 22
     *  Custom TCP on ports 8400, 8500, 8600, 4646-4648, 8300-8302, and 20000-60000 (Nomad allocates containers on these ports), and only traffic inside the network can communicate over these ports
