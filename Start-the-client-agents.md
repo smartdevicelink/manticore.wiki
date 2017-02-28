@@ -72,4 +72,12 @@ Now run the agent, passing in the file above (assuming it's called client.hcl)
 Try running a nomad command. Don't forget to pass in the IP address of where Nomad is listening  
 ```nomad status -address=http://<ip of nomad client agent>:4646```
 
-If you made it this far then congratulations; [[You are ready to start running jobs.|Jobs]]
+## Jobs 
+
+Nomad schedules jobs. It does this by being fed job files. Job files are composed of many groups, where each group can have many tasks, and each task has a service. Tasks in the same group will be scheduled on the same machine. You can also duplicate the same group in order to have many of the same kind of task. A task is where we specify which Docker image we want to run.
+
+These job files can get _really_ large, especially with Manticore. That's why this project relies on the help of the npm module [nomad-helper](https://www.npmjs.com/package/nomad-helper), which I have created for the purpose of this project.
+
+Since Manticore schedules jobs to start Core and HMI for us, there is not much more you really need to learn about Nomad to get started with using this project. You should at least be familiar with some basic commands, such as stopping jobs, and checking the allocation status of jobs.
+
+[[It's now time to learn how to set up everything else|Finishing set up]]
