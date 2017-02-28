@@ -4,8 +4,6 @@ It is recommended you follow these in order
 
 [[Introduction|Introduction]]
 
-[[Setting up for Amazon Web Services|Setting up for Amazon Web Services]]
-
 [[Starting Manticore|Starting Manticore]]
 
 [[Resource Consumption Data|Resource Consumption Data]]
@@ -23,3 +21,5 @@ This is an attempt to illustrate all the decisions that went behind Manticore an
 [[Set up the clusters|Set up the clusters]]
 
 [[Start the client agents|Start the client agents]]
+
+[[Finishing set up|Finishing set up]]
