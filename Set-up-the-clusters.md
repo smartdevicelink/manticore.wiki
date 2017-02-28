@@ -7,7 +7,7 @@ They are a single binary file and you decide in which "mode" to start them up. Y
 
 We are going to start up only one Nomad and one Consul server. Don't do this in production. Seriously.
 
-I'm using an Ubuntu 16.04 machine on my computer to install Consul and Nomad. Download the binaries [[here|https://www.consul.io/downloads.html]] and [[here|https://www.nomadproject.io/downloads.html]].
+Download the binaries [[here|https://www.consul.io/downloads.html]] and [[here|https://www.nomadproject.io/downloads.html]].
 
 It would also help if you add the binaries to your path.
 
