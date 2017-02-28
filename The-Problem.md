@@ -37,3 +37,6 @@ AWS has many important uses for Manticore, but the ELB is useful for finding run
 
 ### NodeJS
 NodeJS and the community-made modules that can be used with it are great for making servers and managing clients accessing an HTTP API. The Manticore web application is the component that controls all of the logic that the other programs cannot do on their own. This includes making calls to Consul and Nomad to start up containers, watching for service changes, managing user requests, implementing a waiting list, sending data to the KV store to be used by consul-template, and using the AWS SDK API to configure the ELB to open and close TCP ports. 
+
+It's time to see how all of these technologies can be combined to form into the behemoth that is Manticore.
+[[Read here for possible designs for Manticore|Architecture]]
