@@ -1,18 +1,18 @@
 ## Why client agents are important
 
-Having client agents for both Nomad and Consul are essential. The purpose of the client agents is to automatically be able to communicate with the Nomad/Consul servers so that any requests to the client agent can be forwarded to the server.  
+Having client agents for both Nomad and Consul are essential. The purpose of the client agents is to automatically be able to communicate with the Nomad/Consul servers so that any request to the client agent can be forwarded to the server.
 
-As long as the client agents know the address of one running server on start up, they will automatically know the addresses of the server cluster. This is essential because now applications on different machines that want to talk to the server can just send a request to the local agent instead of having a hard coded server address and running the risk of not being able to contact the cluster if that specific server goes down. We will use this feature when we set up our Consul and Nomad client agents.
+As long as the client agents know the address of one running server on start up, they will automatically know the addresses of the server cluster. This is essential because now applications on different machines that want to talk to the server can just send a request to the local agent instead of having a hard coded server address and run the risk of not being able to contact the cluster if that specific server goes down. We will use this feature when we set up our Consul and Nomad client agents.
 
 ## Start the Consul client agent
 
-On my second Ubuntu machine I'm first going to start up the local consul agent and activate some important features:  
-```consul agent -data-dir="/tmp/consul" -ui -bind=<ip> -client=<ip>```
+On my second machine I'm first going to start up the local consul agent and activate some important features:  
+```consul agent -data-dir="/tmp/consul" -bind=<ip> -client=<ip> &```
   * ```consul agent``` starts the agent in client mode. Remember that adding ```-server``` starts the agent in server mode
   * ```-data-dir``` is here for the same reason we need it for the consul server agent
-  * ```-ui``` isn't necessary, but it makes the agent listenable on a certain port that we can point our browser to and we end up seeing some really nice UI of statuses of our services, nodes, and key value store. By default, this address is http://127.0.0.1:8500/ui This will not work in our scenario. Keep reading as to why
   * ```-bind=<ip>``` also will attach the agent to the ip specified. This is required if there are multiple IPs found. Use the IP of the host machine this agent is on.
   * ```-client=<ip>``` is the key in making our Manticore system work. It functions the same way as ```-bind```, only now ALL interactions with the agent must now be made on the IP address specified instead of local host (127.0.0.1). Use the same IP as in the -bind flag. 
+  * ```&``` Run the agent in the background
 
 ## The -client flag
 
@@ -51,23 +51,25 @@ client {
     # Keep port 4647, but replace with the IP of the Nomad server
     servers = ["127.0.0.1:4647"] 
     # Manticore checks the meta data of a client agent if it can place manticore/core/hmi there
+    # Setting this agent's meta.manticore to true means Nomad can allocate manticore web apps on this machine
+    # Setting this agent's meta.core to true means Nomad can allocate sdl_core and HMI instances on this machine
     meta {
         "manticore" = true
         "core" = true
     }
-}
-
-ports {
-    # The port you use to communicate to the Nomad client agent over HTTP
-    # If you don't have this then the default changes to 4646.
-    http = 4646
+    # Use this option at your own discretion. Setting docker.cleanup.image to false means Nomad won't remove
+    # images that tasks have used when they are stopped. This is good for when your images won't change and 
+    # you don't need to pull changes from the docker repo every time.
+    options {
+        "docker.cleanup.image" = "false"
+    }
 }
 ```
 
 Now run the agent, passing in the file above (assuming it's called client.hcl)  
-```nomad agent -config client.hcl```
+```nomad agent -config client.hcl &```
 
 Try running a nomad command. Don't forget to pass in the IP address of where Nomad is listening  
 ```nomad status -address=http://<ip of nomad client agent>:4646```
 
-If you made it this far then congratulations. [[You are ready to start running jobs.|Jobs]]
+If you made it this far then congratulations; [[You are ready to start running jobs.|Jobs]]
