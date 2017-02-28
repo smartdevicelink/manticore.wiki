@@ -1,9 +1,3 @@
-## Table of contents
-
-It is recommended you follow these in order
-
-[[Introduction|Introduction]]
-
 [[Starting Manticore|Starting Manticore]]
 
 [[Resource Consumption Data|Resource Consumption Data]]
