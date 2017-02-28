@@ -1,3 +1,6 @@
+## Introduction
+This will be a walkthrough on setting up everything you need to run Manticore in AWS. Many of these principles will be the same if you want to work with Manticore on your personal computer, or without HAProxy. As for configuring Manticore to run in another modes, that will be explained in another section. We will be running one Consul server, one Nomad server, a Consul client, a Nomad client, a scheduled Manticore web application, HAProxy , and consul-template. See [[the previous section|https://github.com/smartdevicelink/manticore/wiki/Architecture#development-with-haproxy-enabled]] for a reference image .
+
 ## Installation
 We will now set up Consul and Nomad. Both tools are developed by Hashicorp and so they have similar architecture.  
 They are a single binary file and you decide in which "mode" to start them up. You can find basic information about starting them up [[here|https://www.consul.io/intro/index.html]] and [[here|https://www.nomadproject.io/intro/getting-started/running.html]] but ideally we want 3 **or** 5 of these servers running that communicate with each other so that if one dies we don't lose availability.   
@@ -8,22 +11,22 @@ I'm using an Ubuntu 16.04 machine on my computer to install Consul and Nomad. Do
 
 It would also help if you add the binaries to your path.
 
-## WARNING
-**Until further notice, please use Consul version v0.7.1 and Nomad version v0.5.0. Expected functionality of Manticore breaks under the newer versions and it is currently unknown why. Investigation will begin in January 2017.**
+## Minimum Versions Required
+Manticore uses some pretty recent features of Consul and Nomad. Specifically, Consul's improved blocking queries and Nomad's updated API to allow plain-text log streaming. Therefore, please ensure that Consul is running at least 0.7.3 and Nomad is running at least 0.5.4.
 
 ## Start the Consul server agent
-Now it's time to start the Consul server. Here is the magic command:  
+Now it's time to start the Consul server. Both the Consul server and the Nomad server will be running on the same machine in this walkthrough. Here is the magic command:  
 ```consul agent -server -data-dir="/tmp/consul" -node=agent-one -bind=127.0.0.1 -bootstrap-expect 1```
   * ```consul agent``` starts Consul. ```-server``` dictates that the Consul agent starts in server mode
   * ```-data-dir``` is the directory Consul stores stuff. You need this, so just put it wherever you think it's appropriate
   * ```-node=<name>``` gives the server node a name. This can help if you have many servers and need to find a specific one in the future
-  * ```-bind=<ip>``` is the address that Consul will attach itself to. If another Consul agent wants to communicate with this server, that is the address that the agent needs to use. Just make it the address of your host machine, and make sure the machine has an IP address that you can access on your local network.
+  * ```-bind=<ip>``` is the address that Consul will attach itself to. If another Consul agent wants to communicate with this server, that is the address that the agent needs to use. It's important to make it the address of your host machine, and make sure the machine has an IP address that you can access on your local network.
   * ```-bootstrap-expect <number>``` Consul expects the number you enter as the number of servers that are going to exist before Consul bootstraps them. If you are following this demo then use 1. The number should be 3 **or** 5. For more info go [[here|https://www.consul.io/docs/guides/bootstrapping.html]]
 
 To check if this command worked, type ```consul members``` to see all the servers that are detected from that machine.
 
 ## Start the Nomad server agent
-Next is starting up the Nomad agent in server mode. We want the additional benefit of service discovery so that means that Nomad should know where the Consul server is. Unlike the previous command we will set up configurations for the agent through an HCL file, which is like Hashicorp's own version of JSON. You can have comments, so that's nice.
+Next is starting up the Nomad agent in server mode. We want the additional benefit of service discovery so that means that Nomad should know where the Consul server is. In this scenario, Consul and Nomad will be running in the same machine so we don't need to configure Nomad to point to the Consul server. Unlike the previous command we will set up configurations for the agent through an HCL file, which is like Hashicorp's own version of JSON. You can have comments, so that's nice.
 
 ```
 # Increase log verbosity
@@ -56,6 +59,6 @@ Now if you run ```nomad server-members``` you should get this:
 
 We changed the bind address of this Nomad server, and in this case the ```nomad``` command assumes it communicates to Nomad on localhost. All this means is we need to change the command to this:  
 ```nomad server-members -address=http://<bind address of Nomad server>:4646```  
-And now we will see the list of Nomad servers that are connected. We should just have one.
+Now we will see the list of Nomad servers that are connected. We should just have one.
 
-This Ubuntu machine will have the servers running. Now it's time to start another Ubuntu machine that will have client agents that can communicate with the servers. [[I will explain why it's important to have agents in the next section.|Start the client agents]]
+This machine will have the servers running. Now it's time to start another machine that will have client agents that can communicate with the servers. [[I will explain why it's important to have agents in the next section.|Start the client agents]]
