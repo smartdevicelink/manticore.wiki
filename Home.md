@@ -4,8 +4,6 @@ It is recommended you follow these in order
 
 [[Introduction|Introduction]]
 
-[[Set up the clusters|Set up the clusters]]
-
 [[Start the client agents|Start the client agents]]
 
 [[Jobs|Jobs]]
@@ -25,3 +23,5 @@ This is an attempt to illustrate all the decisions that went behind Manticore an
 [[The Problem|The Problem]]
 
 [[Architecture|Architecture]]
+
+[[Set up the clusters|Set up the clusters]]
