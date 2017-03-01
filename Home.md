@@ -21,3 +21,5 @@ Learn how to setup Manticore on some AWS EC2 machines
 
 ## Manticore Internals
 Learn how the web application works, from APIs to file structure to complex logic and algorithms. Not for the faint of heart.
+
+[[File Structure|File Structure]]
