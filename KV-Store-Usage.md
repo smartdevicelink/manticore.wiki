@@ -4,7 +4,7 @@ Manticore uses Consul's KV store to determine the desired state of all sdl_core 
 
 ## Store the Requests
 
-All requests that Manticore sees will not immediately get processed. Instead, whichever Manticore gets sent the request will store the request as a key-value under `/manticore/requests/data/<id>`, where <id> is the identifier of the user and the value is the information about what type of containers to run for that user. Manticore will listen for changes in the KV store and then see the new request added. All functionality about the waiting list, the allocation data list, and HAProxy configuration changes when the contents of `/manticore/requests/data` change. This makes it easy to know what the state of the application should be.
+All requests that Manticore sees will not immediately get processed. Instead, whichever Manticore gets sent the request will store the request as a key-value under `/manticore/requests/data/<id>`, where the id is the identifier of the user and the value is the information about what type of containers to run for that user. Manticore will listen for changes in the KV store and then see the new request added. All functionality about the waiting list, the allocation data list, and the HAProxy configuration changes when the contents of `/manticore/requests/data` change. This makes it easy to know what the state of the application should be.
 
 You may notice a `/manticore/requests/filler` value existing in the KV store, as well as in other locations. When the KVs of a directory such as `/manticore/requests/` are empty then no KV updates are triggered. So, one element must always exist. This filler value solves that problem.
 
