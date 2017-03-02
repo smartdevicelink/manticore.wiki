@@ -28,4 +28,4 @@ Learn how the web application works without looking at the details of every func
 
 [[Requesting sdl_core and HMI|Requesting sdl_core and HMI]]
 
-[[HMI and sdl_core Containers|HMI and sdl_core Containers]]
+[[Requesting core logs|Requesting core logs]]
