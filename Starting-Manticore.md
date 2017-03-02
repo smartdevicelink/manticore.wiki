@@ -56,4 +56,4 @@ nomad status -address=http://<IP of this machine>:4646
 nomad status -address=http://<IP of this machine>:4646 manticore
 ```
 
-[[The next article has some stats about the resources consumed|Resource Consumption Data]]
+[[Here's what you have to do if you want HTTPS and SSL through the ELB|Setting up the ELB]]
