@@ -17,6 +17,8 @@ Learn how to setup Manticore on some AWS EC2 machines
 
 [[Starting Manticore|Starting Manticore]]
 
+[[Setting up the ELB|Setting up the ELB]]
+
 [[Resource Consumption Data|Resource Consumption Data]]
 
 ## Manticore Internals
