@@ -7,6 +7,7 @@ Manticore will not configure the security group for you, only the listener's por
 
 The listeners will automatically be created and removed by Manticore when necessary. This depends on whether cores and HMIs are created. Additionally, Manticore will setup the certificate on the HTTPS and SSL ports for you. You would need to pass in the ARN of the certificate in the environment variables, among other things, for this to function. Check [[here|https://github.com/smartdevicelink/manticore/wiki/Starting-Manticore]] for environment variable setup.
 
+## Limitations 
 One last warning is that the number of listeners that can exist on one load balancer is limited to 100. This means that the maximum number of cores and HMIs that can exist at once is 98. While this number should be more than reasonable for most situations, it's important to know not to extend your cluster of instances past the point where 98 cores and HMIs can be created. However, you could contact AWS support to increase this number for your situation.
 
 [[The next article has some stats about container resources consumed|Resource Consumption Data]]
