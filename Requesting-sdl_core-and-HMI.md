@@ -1,0 +1,8 @@
+## Process
+
+Once the endpoint is hit, Manticore first determines whether the user with that ID already exists in the KV store. If not, the request information is stored for future reference. If HAProxy is expected to be enabled, then random strings are generated that represent the prefixes of the URLs that point to the HMI and to the broker. These addresses are how the user can find their HMI. Additionally, a websocket connection opens specifically for this user and returns the address of that connection to the user. This websocket connection is how the user will retrieve the address information and a stream of sdl_core's log output. 
+
+There will be service watches and KV store watches that detect when new information exists.
+When new data exists in `/manticore/requests/data` those new users get added to a waiting list and the new changes are pushed back to the KV store. When the waiting list has changed Manticore will try and see if new allocations for these containers are possible. If so, the waiting list gets updated so that the user in front of the waiting list is considered to have claimed their instances. For any users that are not able to get allocated instances, they will be sent their placement in the waiting list until the waiting list gets evaluated again.
+
+Once the core task starts the information about that core container (such as address information) will be used in the creation of the HMI. Once the HMI starts, the information of the linked sdl_core and HMI are combined and then stored in `/manticore/allocation/data` in the store. Finally, once the allocation watch has seen new changes, the watch will send address information to each user. 
