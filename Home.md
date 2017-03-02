@@ -25,3 +25,7 @@ Learn how the web application works without looking at the details of every func
 [[File Structure|File Structure]]
 
 [[KV Store Usage|KV Store Usage]]
+
+[[Requesting sdl_core and HMI|Requesting sdl_core and HMI]]
+
+[[HMI and sdl_core Containers|HMI and sdl_core Containers]]
