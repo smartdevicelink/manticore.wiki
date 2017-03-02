@@ -1,0 +1,5 @@
+## Process
+
+Whenever a user makes a request to retrieve a sdl_core and HMI instance, the Manticore web app that responds to that request opens a websocket connection. Therefore, the user that is connected to that web app should connect to the same web app, or else the websocket connection will not exist. The HAProxy template is designed to handle that for the developer by setting the load balancer to source.
+
+Anyways, Manticore checks to see if the allocation of sdl_core meant for the user is running. If Manticore sees that the allocation exists, it needs to find the IP address of the machine of which that sdl_core is running in. Manticore uses [[an npm module| https://github.com/crokita/nomad-helper]] to make this information easier to get and to construct job files. Manticore then uses the same module to request a stream of logs in plain text format. New data that arrives gets sent to the user through the websocket connection.
