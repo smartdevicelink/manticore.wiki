@@ -9,7 +9,7 @@ All requests that Manticore sees will not immediately get processed. Instead, wh
 You may notice a `/manticore/requests/filler` value existing in the KV store, as well as in other locations. When the KVs of a directory such as `/manticore/requests/` are empty then no KV updates are triggered. So, one element must always exist. This filler value solves that problem.
 
 ## Generate the Waiting List
-Once Manticore gets updated information about the user requests, it checks the data in the waiting list located at `/manticore/waiting/data` which is stored as stringified JSON. That data is then updated by looking at the requests. If there are IDs in requests that aren't in the waiting list then they are added to the end of the waiting list. If there are IDs in the waiting list that aren't in requests then those IDs should be removed. Here is an example of the data in the waiting list:
+Once Manticore gets updated information about the user requests, it checks the data in the waiting list located at `/manticore/waiting/data` which is stored as stringified JSON. The value at `/manticore/waiting/data` _is_ the waiting list. That data is then updated by looking at the requests. If there are IDs in requests that aren't in the waiting list then they are added to the end of the waiting list. If there are IDs in the waiting list that aren't in requests then those IDs should be removed. Here is an example of the data in the waiting list:
 ```
 {
     "23465": {
