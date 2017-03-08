@@ -31,3 +31,5 @@ Learn how the web application works without looking at the details of every func
 [[Requesting sdl_core and HMI|Requesting sdl_core and HMI]]
 
 [[Requesting core logs|Requesting core logs]]
+
+[[User connection process| User connection process]]
