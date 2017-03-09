@@ -6,7 +6,7 @@ In case you are unsure of a starting point, here are the following I've used for
 
 For the machines with Manticore and HAProxy running, there are additional rules needed:
 *  Custom TCP on port 80, and traffic from anywhere can access this port. This is how users access Manticore's web page.
-*  Custom TCP on a port range that the machine does not use, and traffic from anywhere can access this port. This range will be used to open up ports for TCP connections from the SDL app to core
+*  Custom TCP on a port range that the machine does not use, and traffic from anywhere can access this port. It's the developer's responsibility to ensure that opening these ports are safe. This range will be used to open up ports for TCP connections from the SDL app to core
 
 Most of the ports are for Consul and Nomad to communicate with each other across machines in the same network.
 
