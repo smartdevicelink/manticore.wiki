@@ -71,4 +71,4 @@ You may need to give ownership of /etc/haproxy/ and the configuration file withi
 If you're using HAProxy, you need a domain name that Manticore can use in order to set up custom external urls. This may involve using Route 53 to get a domain name. This guide will not cover how to get one. 
 
 
-[[Now we are ready to start Manticore|Starting Manticore]]
+[[Now we are ready to start Manticore|Starting Manticore and Environment Variables]]
