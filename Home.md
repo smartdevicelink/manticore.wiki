@@ -15,7 +15,7 @@ Learn how to setup Manticore on some AWS EC2 machines
 
 [[Finishing set up|Finishing set up]]
 
-[[Starting Manticore|Starting Manticore]]
+[[Starting Manticore and Environment Variables|Starting Manticore and Environment Variables]]
 
 [[Setting up the ELB|Setting up the ELB]]
 
