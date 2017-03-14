@@ -14,15 +14,15 @@ Once Manticore gets updated information about the user requests, it checks the d
 {
     "23465": {
         queue: 0,
-        claimed: true
+        state: "pending"
     },
     "21389": {
         queue: 2,
-        claimed: false
+        claimed: "waiting"
     }
 }
 ```
-The queue property for a user ID indicates the position of the user in waiting list. There is no guarantee that the queue numbers will be sequential, only that the numbers are unique across all users to determine order. The claimed property is true if Manticore had enough resources to allocate a core and HMI container for that user. Technically, all users are in the waiting list, but users are actually waiting only if their `claimed` property is false. Once someone stops using their containers, their ID will be removed from the request list, and consequentially the waiting list, leaving room for more users to claim containers.
+The queue property for a user ID indicates the position of the user in waiting list. There is no guarantee that the queue numbers will be sequential, only that the numbers are unique across all users to determine order. The state property can either be "pending", "waiting", or "claimed". The state is `pending` if a job has been submitted but the tasks for sdl_core and HMI are not actually running yet. Once it is confirmed that the tasks are running then the state of that user is set to `claimed`. Technically, all users are in the waiting list, but users are actually waiting only if their state property is `waiting`. Once someone stops using their containers, their ID will be removed from the request list, and consequentially the waiting list, leaving room for more users to claim containers.
 
 ## Generate the Allocation List
 Once the HMI and core container are running we have all the information we need to inform the user of where these containers are. This information is difficult to compose since multiple HTTP API requests are needed to retrieve the address and port information of these services. So, once Manticore gets the information, Manticore stores it in the KV store for future reference. This is stored as a key in `/manticore/allocations/data/<id>`, with the value being stringified JSON of the address information. Once the watch is triggered that is looking at that allocation store then that watch has up-to-date knowledge of all the locations of these containers. This is vital for the construction of the HAProxy configuration file so that routing can be handled correctly. 
