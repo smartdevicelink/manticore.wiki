@@ -28,6 +28,8 @@ Learn how the web application works without looking at the details of every func
 
 [[KV Store Usage|KV Store Usage]]
 
+[[Waiting List Logic|Waiting List Logic]]
+
 [[Requesting sdl_core and HMI|Requesting sdl_core and HMI]]
 
 [[Requesting core logs|Requesting core logs]]
