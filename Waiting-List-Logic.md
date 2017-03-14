@@ -10,6 +10,10 @@ This is arguably the most difficult component of Manticore to program correctly.
 ### Algorithm Overview
 Each user is assigned one of three states: "waiting", "pending", and "claimed". When Manticore adds users to the waiting list, the starting state is "waiting".
 
+* Waiting: The user needs a core/HMI. The user may need to wait for many users before being considered
+* Pending: The user can have a core/HMI. The job is submitted and Manticore waits to ensure the tasks are running
+* Claimed: The user has a running core/HMI. 
+
 On a waiting list update...
 ```
 Are there any users in the "pending" state?
