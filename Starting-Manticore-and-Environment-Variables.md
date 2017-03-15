@@ -5,39 +5,59 @@ Manticore runs in a Docker container and is provisioned by Nomad, just like with
 
 ## Environment variables
 
-Here are the following variables you need. Replace the values below with what you need
+There are certain requirements for environment variables for Manticore to even run. Setting up the wrong configuration will make Manticore refuse to run. Check out `/server/lib/config.js` for details on how this works.
 
-### For any development
+
+### Base Requirements
 ```
+# The logging level for Manticore. Defaults to DEBUG. Set to PRODUCTION to only log errors
+NODE_LOGS
 # IP of the local consul and nomad client agent
-CLIENT_AGENT_IP=127.0.0.1
-# Port of the web server. Doesn't matter what it is, really
-HTTP_PORT=4000
-# The logging level for Manticore. Outputs logs in the root level of Manticore as manticore.log
-# Not setting it defaults to printing info and error logs. Setting it to "PRODUCTION" logs only errors.
-# Setting it to "DEBUG" logs debug, info, and error logs
-NODE_LOGS=DEBUG
+CLIENT_AGENT_IP
+# Port of the web server. Doesn't matter what it is, really. Defaults to 4000
+HTTP_PORT
+# Whether CORS should be enabled. Defaults to false
+CORS
 ```
 
-### For development in Amazon
+### Enable JWT Mode
 ```
-# You do not need to include any of these if you set HAPROXY_OFF=true
-# The name of your domain that you use to direct users to local ip addresses of cores and hmis
-DOMAIN_NAME=manticore.mydomain.com
-# The port HAProxy opens for web traffic. This means Manticore's webpage will be on this port
-HAPROXY_HTTP_LISTEN=3000
+# For expecting JWTs, using a shared secret string. 
+JWT_SECRET
+```
+
+### Enable Trace Mode
+```
+# The service name used for your Trace infrastructure 
+TRACE_SERVICE_NAME
+# The API Key for authenticating with Trace
+TRACE_API_KEY
+```
+
+### Enable HAProxy Mode
+```
+# The name of your domain that you use to direct users to local ip addresses of cores and HMIs
+DOMAIN_NAME
 # The lowest port and highest number that HAProxy can open ports on for TCP connections. 
 # Make sure your security groups are configured so that these ports can be accessed from anywhere 
 # and that there are no other programs on your OS that are currently using these ports.
-TCP_PORT_RANGE_START=5100
-TCP_PORT_RANGE_END=5900
+TCP_PORT_RANGE_START
+TCP_PORT_RANGE_END
+# The port HAProxy opens for web traffic, including Manticore
+HAPROXY_HTTP_LISTEN
 ```
 
-### For local development
+### Enable ELB Mode (Requires that HAProxy mode is enabled)
 ```
-# Whether to turn HAProxy off for local development so you can connect directly to your instance
-# of core/HMI. This means you also need to directly connect to the web app. Defaults to false. 
-HAPROXY_OFF=true
+# The region name of where Manticore is hosted (ex. us-east-1)
+AWS_REGION
+# The name of the AWS ELB that Manticore should be controlling
+ELB_MANTICORE_NAME
+# The port for the SSL protocol listener for the ELB. Do NOT make it 443! You should be using
+# a classic load balancer for Manticore, and Websocket and HTTP cannot happen on the same port in this case!
+ELB_SSL_PORT
+# The ARN of your SSL certificate for enabling secure connections
+SSL_CERTIFICATE_ARN
 ```
 
 ## Start Manticore
