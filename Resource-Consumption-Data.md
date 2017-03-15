@@ -1,3 +1,5 @@
+# Needs updating...
+
 ## Nomad Resource Allocations
 The following data describes the amount of resources that Core, HMI and Manticore requests to Nomad for allocation. The log space is a part of the disk space. See [[here|https://www.nomadproject.io/docs/job-specification/resources.html]] for more info.
 
