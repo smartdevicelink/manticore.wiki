@@ -1,5 +1,3 @@
-# Needs updating...
-
 ## Nomad Resource Allocations
 The following data describes the amount of resources that Core, HMI and Manticore requests to Nomad for allocation. The log space is a part of the disk space. See [[here|https://www.nomadproject.io/docs/job-specification/resources.html]] for more info.
 
@@ -11,7 +9,7 @@ The following data describes the amount of resources that Core, HMI and Manticor
 
 ## Amazon Container Limits
 It is recommended to use a t2.micro instance solely for running cores and HMIs.
-Here are some tests done using the following images
+Here are some tests done using the following instance types
 
 ### t2.micro, 12 GB storage, 1 GB memory
 * Limit: 3 cores and 3 hmis
