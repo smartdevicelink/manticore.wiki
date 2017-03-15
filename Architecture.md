@@ -28,6 +28,6 @@ Consul and Nomad will need more than one server each for serious use. But, for t
 ### Staging/Production Mode (Maximum Power)
 This next image should be pretty self-explanatory. In this case the machine that has Manticore, HAProxy, and consul-template can also be scalable. One important note is that the Manticore web app has not yet been tested to be stable when running in a cluster. So, only run one Manticore web app at a time until further notice.
 
-![Manticore Production Full] (https://i.imgsafe.org/5dbde573d3.png)
+![Manticore Production Full](https://i.imgsafe.org/5dbde573d3.png)
 
 [[Read on to learn how to set up a simple Nomad and Consul cluster|Set up the clusters]]
