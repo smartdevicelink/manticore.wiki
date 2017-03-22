@@ -10,8 +10,6 @@ There are certain requirements for environment variables for Manticore to even r
 ```
 # The logging level for Manticore. Defaults to DEBUG. Set to PRODUCTION to only log errors
 NODE_LOGS
-# IP of the local consul and nomad client agent
-CLIENT_AGENT_IP
 # Port of the web server. Doesn't matter what it is, really. Defaults to 4000
 HTTP_PORT
 # Whether CORS should be enabled. Defaults to false
