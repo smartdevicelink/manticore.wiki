@@ -10,7 +10,9 @@ There are certain requirements for environment variables for Manticore to even r
 ```
 # The logging level for Manticore. Defaults to DEBUG. Set to PRODUCTION to only log errors
 NODE_LOGS
-# Port of the web server. Doesn't matter what it is, really. Defaults to 4000
+# Port of the web server. Defaults to 4000. Highly recommend not changing it, as the Dockerfile
+# for Manticore exposes only port 4000, meaning you will need to build your own image of Manticore
+# in order to use different internal ports.
 HTTP_PORT
 # Whether CORS should be enabled. Defaults to false
 CORS
