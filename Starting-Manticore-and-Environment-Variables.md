@@ -16,6 +16,8 @@ NODE_LOGS
 HTTP_PORT
 # Whether CORS should be enabled. Defaults to false
 CORS
+# Whether the webpage for testing the Manticore API should be accessible. Defaults to false
+DISABLE_WEBPAGE
 ```
 
 ### Enable JWT Mode
