@@ -20,7 +20,7 @@ CORS
 
 ### Enable JWT Mode
 ```
-# For expecting JWTs, using a shared secret string. 
+# For expecting JWTs, using a shared secret string. If disabled, users are identified by an "id" property in the request body
 JWT_SECRET
 ```
 
@@ -41,7 +41,7 @@ DOMAIN_NAME
 # and that there are no other programs on your OS that are currently using these ports.
 TCP_PORT_RANGE_START
 TCP_PORT_RANGE_END
-# The port HAProxy opens for web traffic, including Manticore
+# The port HAProxy opens for web traffic, including to Manticore
 HAPROXY_HTTP_LISTEN
 ```
 
