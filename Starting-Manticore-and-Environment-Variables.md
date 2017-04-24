@@ -47,10 +47,14 @@ TCP_PORT_RANGE_END
 HAPROXY_HTTP_LISTEN
 ```
 
-### Enable ELB Mode (Requires that HAProxy mode is enabled)
+### Enable AWS Mode
 ```
 # The region name of where Manticore is hosted (ex. us-east-1)
 AWS_REGION
+```
+
+### Enable ELB Mode (Requires that AWS mode is enabled)
+```
 # The name of the AWS ELB that Manticore should be controlling
 ELB_MANTICORE_NAME
 # The port for the SSL protocol listener for the ELB. Do NOT make it 443! You should be using
@@ -58,6 +62,12 @@ ELB_MANTICORE_NAME
 ELB_SSL_PORT
 # The ARN of your SSL certificate for enabling secure connections
 SSL_CERTIFICATE_ARN
+```
+
+### Enable CloudWatch (Requires that AWS mode is enabled)
+```
+# The namespace name of which Manticore publishes it's metrics under
+CLOUD_WATCH_NAMESPACE
 ```
 
 ## Start Manticore
