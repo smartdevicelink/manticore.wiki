@@ -70,6 +70,16 @@ SSL_CERTIFICATE_ARN
 CLOUD_WATCH_NAMESPACE
 ```
 
+### Enable Timeouts
+```
+# How long a user is allowed to use the Manticore service uninterrupted (in seconds)
+USAGE_DURATION
+# How long a user has to send back a websocket message (activity) to Manticore before being booted 
+# off the instance (in seconds). The total time a user has to use Manticore while idling is therefore 
+# USAGE_DURATION + WARNING_DURATION 
+WARNING_DURATION
+```
+
 ## Start Manticore
 
 While in the build folder (NOT THE SERVER FOLDER), type the following to install dependencies and start the job submission process
