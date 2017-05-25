@@ -9,6 +9,7 @@ For the machines with Manticore and HAProxy running, there are additional rules 
 *  Custom TCP on a port range that the machine does not use, and traffic from anywhere can access this port. It's the developer's responsibility to ensure that opening these ports are safe. This range will be used to open up ports for TCP connections from the SDL app to core
 
 Most of the ports are for Consul and Nomad to communicate with each other across machines in the same network.
+Additionally, the Manticore API server requires a lot of resources for use with many pairs of cores and HMIs. Therefore it is highly recommended to run Manticore on at least a t2.medium machine. Manticore may refuse to start if it's on something such as a t2.small. [[See here|Resource Consumption Data]] for what resources Manticore needs to run.
 
 ## Docker, HAProxy, Git
 ```
