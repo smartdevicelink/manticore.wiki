@@ -11,14 +11,27 @@ The following data describes the amount of resources that Core, HMI and Manticor
 It is recommended to use a t2.micro instance solely for running cores and HMIs.
 Here are some tests done using the following instance types
 
-### t2.micro, 12 GB storage, 1 GB memory
-* Limit: 3 cores and 3 hmis
-* Reason: Bandwidth exhausted
+### t2.micro
+* Limit: 5 cores and hmis
+* Reason: Memory exhausted
+* $0.0576 per user per day
 
-### t2.small, 20 GB storage, 2 GB memory
-* Limit: 6 cores and 6 hmis
-* Reason: Bandwidth exhausted
+### t2.small
+* Limit: 10 cores and hmis
+* Reason: Memory exhausted
+* Same costs per user as t2.micro
 
-### c4.large, 30 GB storage, 3.75 GB memory
-* Limit: 20 cores and 20 hmis
+### m3.medium
+* Limit: 18 cores and hmis
 * Reason: CPU exhausted
+* $0.0893 per user per day
+
+### c4.large
+* Limit: 19 cores and hmis
+* Reason: Memory exhausted
+* $0.1263 per user per day
+
+### m4.large
+* Limit: 32 cores and hmis
+* Reason: CPU exhausted
+* $0.075 per user per day
