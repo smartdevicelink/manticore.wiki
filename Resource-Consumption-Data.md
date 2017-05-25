@@ -3,9 +3,9 @@ The following data describes the amount of resources that Core, HMI and Manticor
 
 |           |CPU (MHz)|Memory (MBs)|Bandwidth (Mbits/sec)|Disk Space (MBs)|Log Space (MBs)   |
 |---        |---|---|---|---|---|
-|Manticore  |100|100|2  |150|50 |
-|Core       |100 |25 |1  |50 |20 |
-|Generic HMI|50 |150 |1  |30 |10 |
+|Manticore  |1000|1000|10  |500|200 |
+|Core       |100 |120 |1  |250 |100 |
+|Generic HMI|40 |75 |1  |30 |10 |
 
 ## Amazon Container Limits
 It is recommended to use a t2.micro instance solely for running cores and HMIs.
