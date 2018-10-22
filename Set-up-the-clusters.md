@@ -1,18 +1,15 @@
 ## Introduction
-This will be a walkthrough on setting up everything you need to run Manticore in AWS. Many of these principles will be the same if you want to work with Manticore on your personal computer, or without HAProxy. As for configuring Manticore to run in another modes, that will be explained in another section. We will be running one Consul server, one Nomad server, a Consul client, a Nomad client, a scheduled Manticore web application, HAProxy , and consul-template. See [[the previous section|https://github.com/smartdevicelink/manticore/wiki/Architecture#development-with-haproxy-enabled]] for a reference image .
+This will be a walkthrough on setting up everything you need to run Manticore in AWS. Many of these principles will be the same if you want to work with Manticore on your personal computer, or without HAProxy. We will be running one Consul server, one Nomad server, a Consul client, a Nomad client, a scheduled Manticore web application, HAProxy, and consul-template. See [[the previous section|https://github.com/smartdevicelink/manticore/wiki/Architecture#development-with-haproxy-enabled]] for a reference image .
 
 ## Installation
 We will now set up Consul and Nomad. Both tools are developed by Hashicorp and so they have similar architecture.  
 They are a single binary file and you decide in which "mode" to start them up. You can find basic information about starting them up [[here|https://www.consul.io/intro/index.html]] and [[here|https://www.nomadproject.io/intro/getting-started/running.html]] but ideally we want 3 **or** 5 of these servers running that communicate with each other so that if one dies we don't lose availability.   
 
-We are going to start up only one Nomad and one Consul server. Don't do this in production. Seriously.
+We are going to start up only one Nomad and one Consul server. Don't do this in production.
 
 Download the binaries [[here|https://www.consul.io/downloads.html]] and [[here|https://www.nomadproject.io/downloads.html]].
 
-It would also help if you add the binaries to your path.
-
-## Minimum Versions Required
-Manticore uses some pretty recent features of Consul and Nomad. Specifically, Consul's improved blocking queries and Nomad's updated API to allow plain-text log streaming. Therefore, please ensure that Consul is running at least 0.7.3 and Nomad is running at least 0.5.4.
+It would also help if you add the binaries to your path. Also, please use at a minimum the versions that have been tested to work with Manticore, which is Consul at least v1.2.2 and Nomad at least v0.8.4.
 
 ## Start the Consul server agent
 Now it's time to start the Consul server. Both the Consul server and the Nomad server will be running on the same machine in this walkthrough. Here is the magic command:  
@@ -55,7 +52,7 @@ In order to use this file (I'll assume the file is called server.hcl) to start t
 
 As long as you run both the Consul and Nomad agent on the same machine then you should get scheduling and service discovery working together for free!
 
-Now if you run ```nomad server-members``` you should get this:  
+Now if you run ```nomad server members``` you should get this:  
 ```Error querying servers: Get http://127.0.0.1:4646/v1/agent/members: dial tcp 127.0.0.1:4646: getsockopt: connection refused```
 
 We changed the bind address of this Nomad server, and in this case the ```nomad``` command assumes it communicates to Nomad on localhost. All this means is we need to change the command to this:  
