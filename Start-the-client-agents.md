@@ -7,7 +7,8 @@ As long as the client agents know the address of one running server on start up,
 ## Start the Consul client agent
 
 On my second machine I'm first going to start up the local consul agent and activate some important features:  
-```consul agent -data-dir="/tmp/consul" -bind=<ip> -client=<ip> &```
+```CONSUL_UI_BETA=true consul agent -data-dir="/tmp/consul" -bind=<ip> -client=<ip> &```
+  * ```CONSUL_UI_BETA=true``` for the current recommended Consul version will include a convenient UI to watch services and manage the KV store, accessible through port 8500.
   * ```consul agent``` starts the agent in client mode. Remember that adding ```-server``` starts the agent in server mode
   * ```-data-dir``` is here for the same reason we need it for the consul server agent
   * ```-bind=<ip>``` also will attach the agent to the ip specified. This is required if there are multiple IPs found. Use the IP of the host machine this agent is on.
@@ -16,13 +17,13 @@ On my second machine I'm first going to start up the local consul agent and acti
 
 ## The -client flag
 
-If you remember, our Consul server didn't set the -client flag and because of that we could run ```consul``` without any additional parameters. Now, in order to use the Consul API and the ```consul``` command you must append ```-rpc-addr=<ip>:8400``` to all commands and when using the Consul API you use the address you put in the -client flag. For example, to access the UI when activated, you point your browser to ```http://<ip in -client flag>:8500/ui```. The reason why we do this is because when we schedule docker containers we want the applications to be able to use the Consul API by talking to the local agent. But, the local host inside the docker container is different from the local host in the virtual machine, which is Consul's default address for using the API. Therefore, we specify an address that the container application can reach so that it can use the API.
+If you remember, our Consul server didn't set the -client flag and because of that we could run ```consul``` without any additional parameters. Now, in order to use the Consul API and the ```consul``` command you must append ```-http-addr=<ip>:8500``` to all commands and when using the Consul API you use the address you put in the -client flag. For example, to access the UI when activated, you point your browser to ```http://<ip in -client flag>:8500```. The reason why we do this is because when we schedule docker containers we want the applications to be able to use the Consul API by talking to the local agent. But, the local host inside the docker container is different from the local host in the virtual machine, which is Consul's default address for using the API. Therefore, we specify an address that the container application can reach so that it can use the API.
 
 ## Join the Consul client agent to the server
 
 If you noticed when you started the agent, one of the logs tells you that there are no known Consul servers. Our agent needs a Consul server address so that it can connect to the entire cluster. To do this, run:  
-```consul join -rpc-addr=<ip of this machine>:8400 <ip of the consul server agent>```  
-If we didn't specify the -client flag then we could leave out the -rpc-addr flag.  
+```consul join -http-addr=<ip of this machine>:8500 <ip of the consul server agent>```  
+If we didn't specify the -client flag then we could leave out the -http-addr flag.  
 If you see this message then you are good to go:  
 ```Successfully joined cluster by contacting 1 nodes.```
 
@@ -52,10 +53,10 @@ client {
     servers = ["127.0.0.1:4647"] 
     # Manticore checks the meta data of a client agent if it can place manticore/core/hmi there
     # Setting this agent's meta.manticore to true means Nomad can allocate manticore web apps on this machine
-    # Setting this agent's meta.core to true means Nomad can allocate sdl_core and HMI instances on this machine
+    # Setting this agent's meta.job to true means Nomad can allocate sdl_core and HMI instances on this machine
     meta {
         "manticore" = true
-        "core" = true
+        "job" = true
     }
     # Use this option at your own discretion. Setting docker.cleanup.image to false means Nomad won't remove
     # images that tasks have used when they are stopped. This is good for when your images won't change and 
@@ -70,13 +71,13 @@ Now run the agent, passing in the file above (assuming it's called client.hcl)
 ```nomad agent -config client.hcl &```
 
 Try running a nomad command. Don't forget to pass in the IP address of where Nomad is listening  
-```nomad status -address=http://<ip of nomad client agent>:4646```
+```nomad status --address=http://<ip of nomad client agent>:4646```
 
 ## Jobs 
 
 Nomad schedules jobs. It does this by being fed job files. Job files are composed of many groups, where each group can have many tasks, and each task has a service. Tasks in the same group will be scheduled on the same machine. You can also duplicate the same group in order to have many of the same kind of task. A task is where we specify which Docker image we want to run.
 
-These job files can get _really_ large, especially with Manticore. That's why this project relies on the help of the npm module [nomad-helper](https://www.npmjs.com/package/nomad-helper), which I have created for the purpose of this project.
+These job files can get _really_ large, especially with Manticore. That's why this project relies on the help of the npm module [nomad-helper](https://www.npmjs.com/package/nomad-helper), which has been created for the purpose of this project.
 
 Since Manticore schedules jobs to start Core and HMI for us, there is not much more you really need to learn about Nomad to get started with using this project. You should at least be familiar with some basic commands, such as stopping jobs, and checking the allocation status of jobs.
 
