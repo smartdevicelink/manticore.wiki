@@ -1,11 +1,7 @@
-## History
-Manticore was a proof-of-concept that attempted to build and manage multiple copies of [[sdl_core|https://github.com/smartdevicelink/sdl_core]] simultaneously, and link multiple copies of [[sdl_hmi|https://github.com/smartdevicelink/sdl_hmi]] to them in order to be usable and served to a user. The user would visit a webpage served by NodeJS and hit an endpoint, which would eventually return HTTP addresses that point to the HMI. 
+## What is Manticore?
+Manticore is a collection of programs designed to utilize a network of machines to run and manage user-requested jobs on. Manticore is the term used to describe the entire system, and is not a single running program.
 
-Not much has changed in this general process, but with new demands such as being able to run pre-built sdl_core in a docker container, distributing these containers across multiple communicating machines, and supporting HTTPS and SSL connections, it was clear that the current setup of Manticore was not enough. It was time to move into distributed systems.
-
-## The Problem
-
-Creating microservices are difficult to get right. Creating microservices that depend on other microservice information are even more difficult to get right. Fortunately, we live in the right time period where projects related to orchestration are showing up to make programmers' lives much easier. The task of making Manticore a distributed system will still be daunting, but it won't be needlessly daunting. Each technology that powers Manticore has been selected to solve an important and difficult problem. Here's the cast:
+Manticore is unlike other orchestration programs. However, it uses existing orchestration tools such as Consul and Nomad and adds extra functionality on top. Here is what all the programs are and what they do:
 
 ### Nomad
 Hashicorp's many products are meant to solve problems at the level of distributed systems and microservices. Nomad is a flexible scheduler that is able to scale across many machines and determine where programs should be placed out of the machines it can see. Other useful features include: 
@@ -38,5 +34,5 @@ AWS has many important uses for Manticore, but the ELB is useful for finding run
 ### NodeJS
 NodeJS and the community-made modules that can be used with it are great for making servers and managing clients accessing an HTTP API. The Manticore web application is the component that controls all of the logic that the other programs cannot do on their own. This includes making calls to Consul and Nomad to start up containers, watching for service changes, managing user requests, implementing a waiting list, sending data to the KV store to be used by consul-template, and using the AWS SDK API to configure the ELB to open and close TCP ports. 
 
-It's time to see how all of these technologies can be combined to form into the behemoth that is Manticore.
+It's time to see how all of these technologies can be combined to form into the system that is Manticore.
 [[Read here for possible designs for Manticore|Architecture]]
