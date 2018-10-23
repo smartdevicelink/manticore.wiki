@@ -22,7 +22,7 @@ Learn how to setup Manticore on some AWS EC2 machines
 [[Resource Consumption Data|Resource Consumption Data]]
 
 ## Manticore Internals
-Learn how the web application works at a deeper level without the need to inspect the source files. 
+Learn how the web server works at a deeper level without the need to inspect the source files. 
 
 [[File Structure|File Structure]]
 
