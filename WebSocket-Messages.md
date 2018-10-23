@@ -11,9 +11,9 @@ Includes a position property which states how many users are in front of the cur
 #### services
 Includes information about all the accessible addresses for a user’s job
 #### dead
-An empty message that notifies a user that their requested job is dead
+An empty message that notifies a user that their requested job is dead and that they have been removed from Manticore's system
 #### activity
-Includes the number of seconds left a user has to respond before Manticore stops their job and boots them off the store
+Includes the number of seconds left a user has to respond before Manticore stops their job and boots them off the request list
 
 ### Messages types accepted by Manticore:
 #### activity
