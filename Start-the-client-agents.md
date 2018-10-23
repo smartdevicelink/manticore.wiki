@@ -81,4 +81,19 @@ These job files can get _really_ large. That's why this project relies on the he
 
 Since Manticore schedules jobs to start Core and HMI for us, there is not much more you really need to learn about Nomad to get started with using this project. You should at least be familiar with some basic commands, such as stopping jobs, and checking the allocation status of jobs.
 
+#### Getting the status of a specific job. Returns the allocation ID for that job, too
+`nomad status --address=http://<ip of nomad client agent>:4646 <job name>`
+
+#### Printing the stdout logs of that job
+`nomad alloc logs --address=http://<ip of nomad client agent>:4646 <allocation id>`
+
+#### Printing the stderr logs of that job
+`nomad alloc logs --stderr --address=http://<ip of nomad client agent>:4646 <allocation id>`
+
+#### Stopping a job
+`nomad stop --address=http://<ip of nomad client agent>:4646 <job name>`
+
+#### Reading all the values in Consul's KV store under the manticore key
+`consul kv get --http-addr=http://<ip of consul client agent>:8500 -recurse manticore`
+
 [[It's now time to learn how to set up everything else|Finishing set up]]
