@@ -19,13 +19,13 @@ If the services’ checks pass then the final step happens. The locations of tho
 
 There are three failure types possible when looking at a failed event here, and the different failure types correspond to different actions taken by Manticore to help ensure its continued operation. 
 
-##### Permanent Failure
+#### Permanent Failure
 The default action to go to is the permanent failure, which boots the user’s request out of the store and they will not receive their job. It is a harsh action to take if even one thing fails, but the fact is that it is the only safe option for Manticore to take when facing an unexpected outcome.
 
-##### Pending Failure
+#### Pending Failure
 Another failure type is a pending failure, which essentially pauses the job submission process until a new update happens from an external cause. This is useful for cases where there aren’t enough resources available for job placement, and so the waiting list will not update until something else invokes a change, such as a user being removed from the request list. If the type of failure found has been misdiagnosed as a pending failure, then it is possible that Manticore can enter a deadlocked state due to being unable to make any further actions on the waiting list because a request is forever in a non-waiting, non-claimed state.
 
-##### Restart Failure
+#### Restart Failure
 Another type is a restart failure, which will place the user’s request back in the front of the waiting list to start over the job submission process. Currently an implemented use doesn’t exist yet, but in the case where Manticore knows that a job that has failed for a user is a known anomaly and will work by just running the job submission process again, then this failure type can be used so that the user doesn’t have to get booted. If the type of failure found has been misdiagnosed as a restart failure, then it is possible that Manticore can enter an infinite loop of submitting a job for a single request, having it fail, then trying again for that same user.
 
 Additional failure types can be considered in the future, for example, a special restart failure which keeps the user in the waiting list, but puts them to the back of the list. This failure type could have a similar effect to the infinite loop problem if the user’s request is the only one in the waiting list.
