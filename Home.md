@@ -26,6 +26,10 @@ Learn how the web application works without looking at the details of every func
 
 [[File Structure|File Structure]]
 
+[[Interface Modules|Interface Modules]]
+
+-----
+
 [[KV Store Usage|KV Store Usage]]
 
 [[Waiting List Logic|Waiting List Logic]]
