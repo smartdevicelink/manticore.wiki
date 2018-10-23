@@ -28,6 +28,8 @@ Learn how the web application works without looking at the details of every func
 
 [[Interface Modules|Interface Modules]]
 
+[[API Routes|API Routes]]
+
 -----
 
 [[KV Store Usage|KV Store Usage]]
