@@ -17,4 +17,4 @@ Includes the number of seconds left a user has to respond before Manticore stops
 
 ### Messages types accepted by Manticore:
 #### activity
-When sent to Manticore, and if Manticore is configured to accept this message, then the inactivity timer for this user will reset, thus giving the user more time to use their instances
+When sent to Manticore, and if Manticore is configured to accept this message, then the inactivity timer for this user will reset, thus giving the user more time to use their resources
