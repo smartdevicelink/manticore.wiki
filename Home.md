@@ -36,6 +36,8 @@ Learn how the web server works at a deeper level without the need to inspect the
 
 [[Job Submission Process|Job Submission Process]]
 
+[[WebSocket Messages|WebSocket Messages]]
+
 -----
 
 
