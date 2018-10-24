@@ -125,6 +125,7 @@ nomad status -address=http://<IP of this machine>:4646 manticore
 ### Start consul-template
 #### Running consul-template in the background (go to the directory where this is located before running!):
 ```
+LOCAL_IP=$(wget -qO- http://instance-data/latest/meta-data/local-ipv4)
 sudo consul-template -config template-settings.hcl &
 ```
 
