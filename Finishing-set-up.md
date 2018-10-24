@@ -44,7 +44,7 @@ The template and settings files for HAProxy can be found in the Manticore Github
  
 #### Running consul-template in the background (go to the directory where this is located before running!):
 ```
-sudo consul-template -config <location of template-settings.hcl> &
+sudo consul-template -config template-settings.hcl &
 ```
 
 You may need to give ownership of `/etc/haproxy/` and the configuration file within depending on how you run consul-template
