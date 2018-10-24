@@ -28,9 +28,9 @@ Learn how the web server works at a deeper level without the need to inspect the
 
 [[File Structure|File Structure]]
 
-[[Interface Modules|Interface Modules]]
-
 [[API Routes|API Routes]]
+
+[[Interface Modules|Interface Modules]]
 
 [[KV Store Usage|KV Store Usage]]
 
