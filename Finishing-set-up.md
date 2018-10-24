@@ -40,7 +40,7 @@ sudo mv consul-template /bin/consul-template
 ```
 
 consul-template has the responsibility of using Consul to generate the HAProxy configuration file. You will need consul-template running on every machine with HAProxy and Manticore. 
-The template and settings files for HAProxy can be found in the Manticore Github repository [here](https://github.com/smartdevicelink/manticore/tree/master/api/v2/app/consul-template).
+The template and settings files for HAProxy can be found in the Manticore Github repository [here](https://github.com/smartdevicelink/manticore/tree/master/api/v2/app/consul-template). **You should only run consul-template once the web server has started**
  
 #### Running consul-template in the background (go to the directory where this is located before running!):
 ```
