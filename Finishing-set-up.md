@@ -1,16 +1,3 @@
-## Configuring the EC2 instance
-In case you are unsure of a starting point, here are the following I've used for development:
-*  Both machines will have a custom security group with the following inbound rules:
-    *  SSH on port 22
-    *  Custom TCP on ports 8300-8302, 8500, 8600, 4646-4648, and 20000-32000 (Nomad allocates containers on these ports), and only traffic inside the network can communicate over these ports
-
-For the machines with Manticore and HAProxy running, there are additional rules needed:
-*  Custom TCP on port 80, and traffic from anywhere can access this port. This is how users access Manticore's web page.
-*  Custom TCP on a port range that the machine does not use, and traffic from anywhere can access this port. It's the developer's responsibility to ensure that opening these ports are safe. This range will be used to open up ports for TCP connections from the SDL app to core. 10000-19999 is an example range.
-
-Most of the ports are for Consul and Nomad to communicate with each other across machines in the same network.
-Additionally, the Manticore API server requires some resources for being able to manage many pairs of cores and HMIs. Therefore it is highly recommended to run Manticore on at least a t3.medium machine. Manticore may refuse to start if the hosted machine does not have sufficient memory, CPU, or network bandwidth. [[See here|Resource Consumption Data]] for what resources Manticore needs to run.
-
 ## Docker, HAProxy, Git
 ```bash
 sudo yum install docker -y
