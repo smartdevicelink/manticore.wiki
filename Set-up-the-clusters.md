@@ -63,7 +63,7 @@ log_level = "DEBUG"
 # Setup data directory
 data_dir = "/tmp/nomad"
 
-# To talk to this Nomad agent, use this IP. Put the IP of your host machine here
+# To talk to this Nomad agent, use this IP
 bind_addr = "127.0.0.1"
 
 # Server configuration
