@@ -8,7 +8,7 @@ Manticore runs in a Docker container and is provisioned by Nomad, just like with
 Setting up the wrong configuration may cause Manticore to refuse to run. Therefore, it is important to understand what your configurations options are, as Manticore allows for lots of valid combinations. Check out [this file](https://github.com/smartdevicelink/manticore/blob/master/config.js) for details on how this works. Not all the environment variables will be covered here.
 
 ### Basic useful environment variables
-```
+```bash
 # (REQUIRED) The docker image name of the Manticore server. 
 # You may use "smartdevicelink/manticore:2.0.0". Note that this environment 
 # variable is only referenced in the "manticore-job.js" file and not in the server
@@ -26,7 +26,7 @@ SSL_CERTIFICATE_ARN
 ```
 
 ### Enable Timeout Mode
-```
+```bash
 # How long a user is allowed to use the Manticore service uninterrupted (seconds)
 USAGE_DURATION
 # How long a user has after a warning before being booted off (seconds)
@@ -40,7 +40,7 @@ RESET_TIMER_ALLOWED
 ```
 
 ### Enable Advanced Health Checks
-```
+```bash
 # The amount of time in seconds between health evaluations. Manticore will use 
 # the job history to determine healthiness, and submit jobs on its own behalf 
 # if there is no job history within this period
@@ -48,7 +48,7 @@ HEALTH_CHECK_PERIOD
 ```
 
 ### Enable JWT Mode
-```
+```bash
 # Enables usage of JSON web tokens as the form of identification. If disabled, 
 # users are identified by an "id" property in the request body
 JWT_SECRET
@@ -56,7 +56,7 @@ JWT_SECRET
 
 
 ### Enable HAProxy Mode
-```
+```bash
 # The name of your domain that you use to direct users to 
 # local ip addresses of resources
 DOMAIN_NAME
@@ -71,13 +71,13 @@ HAPROXY_HTTP_PORT
 ```
 
 ### Enable AWS Mode
-```
+```bash
 # The region name of where Manticore is hosted (ex. us-east-1)
 AWS_REGION
 ```
 
 ### Enable ELB Mode (Requires enabled AWS mode)
-```
+```bash
 # The name of the AWS ELB that Manticore should be controlling
 ELB_MANTICORE_NAME
 # The port for the SSL protocol listener for the ELB. Do not make it 443! 
@@ -87,7 +87,7 @@ ELB_WS_PORT
 ```
 
 ### Enable AWS Security Group Mode (Requires enabled AWS mode and enabled ELB mode)
-```
+```bash
 # The security group ID that will allow access to Manticore's internal network
 AWS_HAPROXY_GROUP_ID
 # The security group ID that will allow access through Manticore's 
@@ -96,7 +96,7 @@ AWS_ELB_GROUP_ID
 ```
 
 ### Encrypted Traffic Mode (Requires enabled AWS mode, enabled ELB mode and a valid SSL_CERTIFICATE_ARN)
-```
+```bash
 # Whether to encrypt HTTP traffic to jobs and to the server. Defaults to false
 ELB_ENCRYPT_HTTP
 # Whether to encrypt WS traffic to jobs and to the server. Defaults to false
@@ -109,7 +109,7 @@ ELB_ENCRYPT_TCP
 ## Start Manticore
 
 While in the build folder (NOT THE SERVER FOLDER), type the following to install dependencies and start the job submission process
-```
+```bash
 npm install
 npm start
 ```
