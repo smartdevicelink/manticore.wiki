@@ -21,7 +21,23 @@ They are a single binary file and you decide in which "mode" to start them up. Y
 
 We are going to start up only one Nomad and one Consul server. Don't do this in production.
 
-Download the binaries [[here|https://www.consul.io/downloads.html]] and [[here|https://www.nomadproject.io/downloads.html]].
+Download the binaries [[here|https://www.consul.io/downloads.html]] and [[here|https://www.nomadproject.io/downloads.html]]. Or, use a script:
+
+```bash
+CONSUL_VERSION=1.2.2
+NOMAD_VERSION=0.8.4
+#download consul and nomad and set them up
+wget https://releases.hashicorp.com/consul/${CONSUL_VERSION}/consul_${CONSUL_VERSION}_linux_amd64.zip
+unzip consul_${CONSUL_VERSION}_linux_amd64.zip
+rm consul_${CONSUL_VERSION}_linux_amd64.zip
+sudo mv consul /bin/consul
+
+wget https://releases.hashicorp.com/nomad/${NOMAD_VERSION}/nomad_${NOMAD_VERSION}_linux_amd64.zip
+unzip nomad_${NOMAD_VERSION}_linux_amd64.zip
+rm nomad_${NOMAD_VERSION}_linux_amd64.zip
+sudo mv nomad /bin/nomad
+
+```
 
 It would also help if you add the binaries to your path. Also, please use at a minimum the versions that have been tested to work with Manticore, which is Consul at least v1.2.2 and Nomad at least v0.8.4.
 
