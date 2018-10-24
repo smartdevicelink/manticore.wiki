@@ -1,8 +1,22 @@
 ## Introduction
 This will be a walkthrough on setting up everything you need to run Manticore in AWS. Many of these principles will be the same if you want to work with Manticore on your personal computer, or without HAProxy. We will be running one Consul server, one Nomad server, a Consul client, a Nomad client, a scheduled Manticore web application, HAProxy, and consul-template. See [[the previous section|https://github.com/smartdevicelink/manticore/wiki/Architecture#development-with-haproxy-enabled]] for a reference image.
 
+## Configuring the EC2 instance
+In case you are unsure of a starting point, here are the following I've used for development:
+*  I recommend using a t3.medium instance type for both machines. 
+*  Both machines will have a custom security group with the following inbound rules:
+    *  SSH on port 22
+    *  Custom TCP on ports 8300-8302, 8500, 8600, 4646-4648, and 20000-32000 (Nomad allocates containers on these ports), and only traffic inside the network can communicate over these ports
+
+For the machines with Manticore and HAProxy running, there are additional rules needed:
+*  Custom TCP on port 80, and traffic from anywhere can access this port. This is how users access Manticore's web page.
+*  Custom TCP on a port range that the machine does not use, and traffic from anywhere can access this port. It's the developer's responsibility to ensure that opening these ports are safe. This range will be used to open up ports for TCP connections from the SDL app to core. 10000-19999 is an example range.
+
+Most of the ports are for Consul and Nomad to communicate with each other across machines in the same network.
+Additionally, the Manticore API server requires some resources for being able to manage many pairs of cores and HMIs. Therefore it is highly recommended to run Manticore on at least a t3.medium machine. Manticore may refuse to start if the hosted machine does not have sufficient memory, CPU, or network bandwidth. [[See here|Resource Consumption Data]] for what resources Manticore needs to run.
+
 ## Installation
-I recommend using a t3.medium instance type for the server agent machine. We will now set up Consul and Nomad. Both tools are developed by Hashicorp and so they have similar architecture.  
+We will now set up Consul and Nomad. Both tools are developed by Hashicorp and so they have similar architecture.  
 They are a single binary file and you decide in which "mode" to start them up. You can find basic information about starting them up [[here|https://www.consul.io/intro/index.html]] and [[here|https://www.nomadproject.io/intro/getting-started/running.html]] but ideally we want 3 **or** 5 of these servers running that communicate with each other so that if one dies we don't lose availability.   
 
 We are going to start up only one Nomad and one Consul server. Don't do this in production.
