@@ -29,13 +29,13 @@ SSL_CERTIFICATE_ARN
 ```
 # How long a user is allowed to use the Manticore service uninterrupted (seconds)
 USAGE_DURATION
-# How long a user has after a warning before being booted off the system (seconds)
+# How long a user has after a warning before being booted off (seconds)
 # The total time a user has to use Manticore while idling is therefore 
 # USAGE_DURATION + WARNING_DURATION 
 WARNING_DURATION
 # Whether a client can send a WebSocket message to reset the amount of time 
-# before a user is removed from Manticore. This can be used to enforce a max limit 
-# of how long a user can use their jobs
+# before a user is removed from Manticore. This can be used to enforce a max 
+# limit of how long a user can use their jobs
 RESET_TIMER_ALLOWED
 ```
 
@@ -60,9 +60,10 @@ JWT_SECRET
 # The name of your domain that you use to direct users to 
 # local ip addresses of resources
 DOMAIN_NAME
-# The lowest port and highest number that HAProxy can open ports on for TCP connections. 
-# Make sure your security groups are configured so that these ports can be accessed from anywhere 
-# and that there are no other programs on your OS that are currently using these ports.
+# The lowest port and highest number that HAProxy can open ports on for 
+# TCP connections. Make sure your security groups are configured so that 
+# these ports can be accessed from anywhere and that there are no other
+# programs on your OS that are currently using these ports.
 TCP_PORT_RANGE_START
 TCP_PORT_RANGE_END
 # The port HAProxy opens for web traffic, including to Manticore
@@ -79,9 +80,9 @@ AWS_REGION
 ```
 # The name of the AWS ELB that Manticore should be controlling
 ELB_MANTICORE_NAME
-# The port for the SSL protocol listener for the ELB. Do not make it 443! You should be using
-# a classic load balancer for Manticore, and WebSocket and HTTP connections cannot happen on the 
-# same port in this case!
+# The port for the SSL protocol listener for the ELB. Do not make it 443! 
+# You should be using# a classic load balancer for Manticore, and 
+# WebSocket and HTTP connections cannot happen on the same port in this case!
 ELB_WS_PORT
 ```
 
@@ -89,7 +90,8 @@ ELB_WS_PORT
 ```
 # The security group ID that will allow access to Manticore's internal network
 AWS_HAPROXY_GROUP_ID
-# The security group ID that will allow access through Manticore's external load balancer
+# The security group ID that will allow access through Manticore's 
+# external load balancer
 AWS_ELB_GROUP_ID
 ```
 
