@@ -43,13 +43,13 @@ It would also help if you add the binaries to your path. Also, please use at a m
 
 ## Start the Consul server agent
 Now it's time to start the Consul server. Both the Consul server and the Nomad server will be running on the same machine in this walkthrough. Here is the magic command:  
-```consul agent -server -data-dir="/tmp/consul" -node=agent-one -bind=127.0.0.1 -bootstrap-expect 1 &```
+```consul agent -server -data-dir="/tmp/consul" -node=agent-one -bind=<ip of machine> -bootstrap-expect 1 &```
   * ```consul agent``` starts Consul. ```-server``` dictates that the Consul agent starts in server mode
   * ```-data-dir``` is the directory Consul stores stuff. You need this, so just put it wherever you think it's appropriate
   * ```-node=<name>``` gives the server node a name. This can help if you have many servers and need to find a specific one in the future
   * ```-bind=<ip>``` is the address that Consul will attach itself to. If another Consul agent wants to communicate with this server, that is the address that the agent needs to use. It's important to make it the address of your host machine, and make sure the machine has an IP address that you can access on your local network.
   * ```-bootstrap-expect <number>``` Consul expects the number you enter as the number of servers that are going to exist before Consul bootstraps them. If you are following this demo then use 1. The number should be 3 **or** 5. For more info go [[here|https://www.consul.io/docs/guides/bootstrapping.html]]
-  * ```&``` Run the process in the background. You can additionally send the logs that get streamed back to a file like so: ```consul agent -server -data-dir="/tmp/consul" -bind=127.0.0.1 -bootstrap-expect 1 >> /var/log/consul/output.log &```
+  * ```&``` Run the process in the background. You can additionally send the logs that get streamed back to a file like so: ```consul agent -server -data-dir="/tmp/consul" -bind=<ip of machine> -bootstrap-expect 1 >> /var/log/consul/output.log &```
 
 To check if this command worked, type ```consul members``` to see all the servers that are detected from that machine.
 
