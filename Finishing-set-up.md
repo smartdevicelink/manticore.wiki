@@ -1,9 +1,10 @@
-## Docker, HAProxy, Git
+## Docker, HAProxy, Git, Manticore Web Server
 ```bash
 sudo yum install docker -y
 sudo service docker start
 sudo yum install haproxy -y
 sudo yum install git -y
+git clone https://github.com/smartdevicelink/manticore.git
 ```
 There is no further configuration needed here.
 
@@ -27,7 +28,18 @@ nvm alias default <version string>
 
 ## Setting up consul-template
 
-You can download it [[here|https://releases.hashicorp.com/consul-template/]]. consul-template has the responsibility of using Consul to generate the HAProxy configuration file. You will need consul-template running on every machine with HAProxy and Manticore. 
+You can download it [[here|https://releases.hashicorp.com/consul-template/]]. Here is also a script install:
+
+```
+#download consul-template
+TEMPLATE_VERSION="0.19.5"
+wget https://releases.hashicorp.com/consul-template/${TEMPLATE_VERSION}/consul-template_${TEMPLATE_VERSION}_linux_amd64.zip
+unzip consul-template_${TEMPLATE_VERSION}_linux_amd64.zip
+rm consul-template_${TEMPLATE_VERSION}_linux_amd64.zip
+sudo mv consul-template /bin/consul-template
+```
+
+consul-template has the responsibility of using Consul to generate the HAProxy configuration file. You will need consul-template running on every machine with HAProxy and Manticore. 
 The template and settings files for HAProxy can be found in the Manticore Github repository [here](https://github.com/smartdevicelink/manticore/tree/master/api/v2/app/consul-template).
  
 #### Running consul-template in the background:
