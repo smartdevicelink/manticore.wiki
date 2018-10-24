@@ -1,5 +1,7 @@
 ## Set up Manticore
-Manticore runs in a Docker container and is provisioned by Nomad, just like with `sdl_core` and `generic_hmi`. However, Manticore needs some environment variables before it can function properly. Everything you need to generate and submit the Manticore job file is created for you under the `/build` folder. All you need to do is pass in the appropriate environment variables. Manticore uses [dotenv](https://www.npmjs.com/package/dotenv) so all your environment variables can be stored in a `.env` file inside the `/build` folder. Manticore's `.gitignore` will not push that file to repositories.
+Manticore runs in a Docker container and is provisioned by Nomad, just like with `sdl_core` and `generic_hmi`. However, Manticore needs some environment variables before it can function properly. Everything you need to generate and submit the Manticore job file is created for you under the `/build` folder. All you need to do is pass in the appropriate environment variables. Manticore uses [dotenv](https://www.npmjs.com/package/dotenv) so all your environment variables can be stored in a `.env` file inside the `/build` folder. Manticore's `.gitignore` will not push that file to repositories. You may use "smartdevicelink/manticore:2.0.0" as the server image. Make sure to pull it first so that the server starts up faster:
+
+`sudo docker pull smartdevicelink/manticore:2.0.0`
 
 ## Environment variables
 
