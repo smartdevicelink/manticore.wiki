@@ -2,7 +2,7 @@
 Manticore has a small API for how much it does in the background. These are the available routes. 
 
 ### GET /health
-Returns a status code of 200, or if [advance health checking](https://github.com/smartdevicelink/manticore/wiki/Starting-Manticore-and-Environment-Variables#enable-advanced-health-checks) is enabled, returns an object describing the healthiness of the server:
+Returns a status code of 200, or if [advanced health checking](https://github.com/smartdevicelink/manticore/wiki/Starting-Manticore-and-Environment-Variables#enable-advanced-health-checks) is enabled, returns an object describing the healthiness of the server:
 ```json
 {
     "isHealthy": true,
