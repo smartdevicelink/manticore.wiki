@@ -123,7 +123,7 @@ nomad status -address=http://<IP of this machine>:4646 manticore
 ```
 
 ### Start consul-template
-Edit the `template-settings.hcl` file and copy the files out of the project to somewhere else. Replace `$LOCAL_IP` with the IP address of the machine
+Copy the files out of the project to somewhere else. Edit the `template-settings.hcl` file and replace `$LOCAL_IP` with the IP address of the machine
 
 #### Running consul-template in the background (go to the directory where this is located before running!):
 ```
