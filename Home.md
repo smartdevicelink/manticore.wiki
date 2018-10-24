@@ -24,6 +24,8 @@ Learn how to setup Manticore on some AWS EC2 machines.
 ## Manticore Internals
 Learn how the web server works at a deeper level without the need to inspect the source files. 
 
+[[User connection process| User connection process]]
+
 [[File Structure|File Structure]]
 
 [[Interface Modules|Interface Modules]]
@@ -37,8 +39,3 @@ Learn how the web server works at a deeper level without the need to inspect the
 [[Job Submission Process|Job Submission Process]]
 
 [[WebSocket Messages|WebSocket Messages]]
-
------
-
-
-[[User connection process| User connection process]]
