@@ -21,7 +21,7 @@ There is not much difference here. Have the same setup as above, but now install
 ![Manticore Development HAProxy Mode](https://s3.amazonaws.com/manticore-public/Manticore+Development+HAProxy+Mode.png)
 
 ### Staging/Production Mode (For a Limited Budget)
-Consul and Nomad will need more than one server each for serious use. But, for those with a limited AWS budget, this is my recommendation. Continue combining the Consul and Nomad server agents in one machine, and make three machines each with these server agents combined inside. Have an additional machine with the client agents just like before. The difference is that this machine will _only_ run the Manticore web app docker container. Now you can have a cluster of very small instances (ex. t2.micro) that are specifically designed to run sdl_core and sdl_hmi instances, and you can define scaling options for these small instances.
+Consul and Nomad will need more than one server each for serious use. But, for those that desire a high power to cost ratio, this is my recommendation. Continue combining the Consul and Nomad server agents in one machine, and make three machines each with these server agents combined inside. Have an additional machine with the client agents just like before. The difference is that this machine will _only_ run the Manticore web app docker container. Now you can have a cluster of very small instances (ex. t2.micro) that are specifically designed to run sdl_core and sdl_hmi instances, and you can define scaling options for these small instances.
 
 ![Manticore Production Limited](https://s3.amazonaws.com/manticore-public/Manticore+Production+Limited.png)
 
