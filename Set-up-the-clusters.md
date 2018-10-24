@@ -2,7 +2,7 @@
 This will be a walkthrough on setting up everything you need to run Manticore in AWS. Many of these principles will be the same if you want to work with Manticore on your personal computer, or without HAProxy. We will be running one Consul server, one Nomad server, a Consul client, a Nomad client, a scheduled Manticore web application, HAProxy, and consul-template. See [[the previous section|https://github.com/smartdevicelink/manticore/wiki/Architecture#development-with-haproxy-enabled]] for a reference image.
 
 ## Installation
-I will be using a t3.medium instance type for the server agents. We will now set up Consul and Nomad. Both tools are developed by Hashicorp and so they have similar architecture.  
+I recommend using a t3.medium instance type for the server agent machine. We will now set up Consul and Nomad. Both tools are developed by Hashicorp and so they have similar architecture.  
 They are a single binary file and you decide in which "mode" to start them up. You can find basic information about starting them up [[here|https://www.consul.io/intro/index.html]] and [[here|https://www.nomadproject.io/intro/getting-started/running.html]] but ideally we want 3 **or** 5 of these servers running that communicate with each other so that if one dies we don't lose availability.   
 
 We are going to start up only one Nomad and one Consul server. Don't do this in production.
