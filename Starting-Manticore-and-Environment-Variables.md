@@ -13,7 +13,8 @@ Setting up the wrong configuration may cause Manticore to refuse to run. Therefo
 # You may use "smartdevicelink/manticore:2.0.0". Note that this environment 
 # variable is only referenced in the "manticore-job.js" file and not in the server
 MANTICORE_IMAGE
-# The logging level for Manticore. Defaults to 'debug'. Set to 'error' to only log errors
+# The logging level for Manticore. Defaults to 'debug'
+# Set to 'error' to only log errors
 LOG_LEVEL
 # Whether the default Manticore webpage will be served to clients.
 # Use this for testing job submissions. Defaults to false
@@ -26,35 +27,38 @@ SSL_CERTIFICATE_ARN
 
 ### Enable Timeout Mode
 ```
-# How long a user is allowed to use the Manticore service uninterrupted (in seconds)
+# How long a user is allowed to use the Manticore service uninterrupted (seconds)
 USAGE_DURATION
-# How long a user has after a warning before being booted off the instance (in seconds). The total 
-# time a user has to use Manticore while idling is therefore 
+# How long a user has after a warning before being booted off the system (seconds)
+# The total time a user has to use Manticore while idling is therefore 
 # USAGE_DURATION + WARNING_DURATION 
 WARNING_DURATION
-# Whether a client can send a WebSocket message to reset the amount of time before a user is removed
-# from Manticore. This can be used to enforce a max limit of how long a user can use their jobs
+# Whether a client can send a WebSocket message to reset the amount of time 
+# before a user is removed from Manticore. This can be used to enforce a max limit 
+# of how long a user can use their jobs
 RESET_TIMER_ALLOWED
 ```
 
 ### Enable Advanced Health Checks
 ```
-# The amount of time in seconds between health evaluations. Manticore will use the job history to 
-# determine healthiness, and submit jobs on its own behalf if there is no job history within this period
+# The amount of time in seconds between health evaluations. Manticore will use 
+# the job history to determine healthiness, and submit jobs on its own behalf 
+# if there is no job history within this period
 HEALTH_CHECK_PERIOD
 ```
 
 ### Enable JWT Mode
 ```
-# Enables usage of JSON web tokens as the form of identification. If disabled, users are identified 
-# by an "id" property in the request body
+# Enables usage of JSON web tokens as the form of identification. If disabled, 
+# users are identified by an "id" property in the request body
 JWT_SECRET
 ```
 
 
 ### Enable HAProxy Mode
 ```
-# The name of your domain that you use to direct users to local ip addresses of resources
+# The name of your domain that you use to direct users to 
+# local ip addresses of resources
 DOMAIN_NAME
 # The lowest port and highest number that HAProxy can open ports on for TCP connections. 
 # Make sure your security groups are configured so that these ports can be accessed from anywhere 
