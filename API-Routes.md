@@ -38,7 +38,7 @@ Returns all available job types. Job types are dependent on what the job interfa
 ```
 
 ### POST /job
-Submits a job to be run on Manticore. Since it is expected that jobs may take a long time to be ready for a user, the request does not hang and instead Manticore responds with a generated passcode. This passcode can be used to make a websocket connection to Manticore and Manticore can then provide updates such as their instance address information and their position in the waiting list. Invalid passcodes in the attempts to make a websocket connection will result in the connection being dropped immediately.
+Submits a job to be run on Manticore. Since it is expected that jobs may take a long time to be ready for a user, the request does not hang and instead the server responds with a generated passcode. This passcode can be used to make a websocket connection to the server and it can then provide updates such as their instance address information and their position in the waiting list. Invalid passcodes in the attempts to make a websocket connection will result in the connection being dropped immediately.
 ```js
 {
     "id": 3, //if JWT_SECRET is disabled, this is required. This uniquely identifies a client's request
