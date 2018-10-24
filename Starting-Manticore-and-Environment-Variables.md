@@ -122,4 +122,12 @@ nomad status -address=http://<IP of this machine>:4646
 nomad status -address=http://<IP of this machine>:4646 manticore
 ```
 
+### Start consul-template
+#### Running consul-template in the background (go to the directory where this is located before running!):
+```
+sudo consul-template -config template-settings.hcl &
+```
+
+You may need to give ownership of `/etc/haproxy/` and the configuration file within depending on how you run consul-template
+
 [[Here's what you have to do if you want HTTPS and SSL through the ELB|Setting up the ELB]]
