@@ -3,7 +3,7 @@ This will be a walkthrough on setting up everything you need to run Manticore in
 
 ## Configuring the EC2 instance
 In case you are unsure of a starting point, here are the following I've used for development:
-*  I recommend using a t3.medium instance type for both machines. 
+*  I recommend using a t3.medium instance type for both machines. Also make sure they have the roles necessary to use part of the AWS API, such as for EC2
 *  Both machines will have a custom security group with the following inbound rules:
     *  SSH on port 22
     *  Custom TCP on ports 8300-8302, 8500, 8600, 4646-4648, and 20000-32000 (Nomad allocates containers on these ports), and only traffic inside the network can communicate over these ports
