@@ -8,8 +8,8 @@ sudo yum install git -y
 There is no further configuration needed here.
 
 
-## Installing Nodejs and NPM
-You need Nodejs and NPM in order to install Nodejs packages and start Manticore. Here are the instructions for installing NVM, which can easily install different version of Nodejs for you.
+## Installing NodeJS and NPM
+You need NodeJS and NPM in order to install NodeJS packages and start Manticore. Here are the instructions for installing NVM, which can easily install different versions of NodeJS for you.
 
 ```bash
 # See https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-a-centos-7-server
