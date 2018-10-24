@@ -7,12 +7,13 @@ As long as the client agents know the address of one running server on start up,
 ## Start the Consul client agent
 
 On my second machine download the consul and nomad binaries again. I'm first going to start up the local consul agent and activate some important features:  
-```CONSUL_UI_BETA=true consul agent -data-dir="/tmp/consul" -bind=<ip> -client=<ip> &```
-  * ```CONSUL_UI_BETA=true``` for the current recommended Consul version will include a convenient UI to watch services and manage the KV store, accessible through port 8500.
+```sudo consul agent -data-dir="/tmp/consul" -bind=<ip> -client=<ip> >> /var/log/consul/output.log &```
+
   * ```consul agent``` starts the agent in client mode. Remember that adding ```-server``` starts the agent in server mode
   * ```-data-dir``` is here for the same reason we need it for the consul server agent
   * ```-bind=<ip>``` also will attach the agent to the ip specified. This is required if there are multiple IPs found. Use the IP of the host machine this agent is on.
   * ```-client=<ip>``` is the key in making our Manticore system work. It functions the same way as ```-bind```, only now ALL interactions with the agent must now be made on the IP address specified instead of local host (127.0.0.1). Use the same IP as in the -bind flag. 
+  * ```/var/log/consul/output.log``` is a recommended location to print the log stream. Make sure the directory exists first
   * ```&``` Run the agent in the background
 
 ## The -client flag
@@ -67,8 +68,8 @@ client {
 }
 ```
 
-Now run the agent, passing in the file above (assuming it's called client.hcl)  
-```nomad agent -config client.hcl &```
+Now run the agent, passing in the file above (assuming it's called client.hcl). Make sure the output directory exists first
+```sudo nomad agent -config client.hcl >> /var/log/nomad/output.log &```
 
 Try running a nomad command. Don't forget to pass in the IP address of where Nomad is listening  
 ```nomad status --address=http://<ip of nomad client agent>:4646```
