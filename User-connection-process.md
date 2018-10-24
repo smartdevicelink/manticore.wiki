@@ -9,4 +9,4 @@ This page illustrates the process of a user connecting their SDL application to 
 
 The Manticore UI is currently only included in the hosted version of Manticore on the developer portal. Developers who want to set up Manticore on their own machines will not be able to use the Manticore UI.
 
-![Connection Process](https://i.imgsafe.org/17441f1052.jpg)
+![Connection Process](https://s3.amazonaws.com/manticore-public/phone+to+core+process.png)
