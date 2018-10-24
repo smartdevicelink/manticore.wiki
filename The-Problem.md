@@ -26,7 +26,7 @@ Being able to run any program in an environment that you can ensure will be the 
 HAProxy is used as the internal load balancer that helps route traffic of clients to their HMI instances. HAProxy only allows connections to the HMI from users that have knowledge of a randomly generated URL given only to them by the Manticore web app. Additionally, HAProxy supports HTTP and websocket connections out of the box, and is very easy to programmatically change its configuration for whenever the state of Manticore changes. HAProxy opens up TCP ports so that users can connect their SDL app to sdl_core.
 
 ### Consul Template
-consul-template is a program that looks at changes in the Consul KV store and can use that information stored to generate template files. This program is especially useful for configuration load balancer config files, and it's what allows HAProxy to have automatic configuration. 
+consul-template is a program that looks at changes in the Consul KV store and can use that information stored to generate template files. This program is useful for allowing HAProxy to have automatic updates to its configuration. 
 
 ### AWS Elastic Load Balancer
 AWS has many important uses for Manticore, but the ELB is useful for finding running instances with HAProxy to route external traffic to. The ELB also makes it easy to use SSL certificates to allow encrypted HTTP and websocket traffic, with SSL termination at the ELB.
