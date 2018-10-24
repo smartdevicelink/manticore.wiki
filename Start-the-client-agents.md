@@ -6,7 +6,7 @@ As long as the client agents know the address of one running server on start up,
 
 ## Start the Consul client agent
 
-On my second machine I'm first going to start up the local consul agent and activate some important features:  
+On my second machine download the consul and nomad binaries again. I'm first going to start up the local consul agent and activate some important features:  
 ```CONSUL_UI_BETA=true consul agent -data-dir="/tmp/consul" -bind=<ip> -client=<ip> &```
   * ```CONSUL_UI_BETA=true``` for the current recommended Consul version will include a convenient UI to watch services and manage the KV store, accessible through port 8500.
   * ```consul agent``` starts the agent in client mode. Remember that adding ```-server``` starts the agent in server mode
