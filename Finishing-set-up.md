@@ -32,7 +32,7 @@ You can download it [[here|https://releases.hashicorp.com/consul-template/]]. He
 
 ```
 #download consul-template
-TEMPLATE_VERSION="0.19.5"
+TEMPLATE_VERSION="0.20.0"
 wget https://releases.hashicorp.com/consul-template/${TEMPLATE_VERSION}/consul-template_${TEMPLATE_VERSION}_linux_amd64.zip
 unzip consul-template_${TEMPLATE_VERSION}_linux_amd64.zip
 rm consul-template_${TEMPLATE_VERSION}_linux_amd64.zip
