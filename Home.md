@@ -1,6 +1,6 @@
 # The Manticore Guide
 
-This is an attempt to explain all the decisions and logic that went behind Manticore. These articles also include recommendations for those who wish to use Manticore in their own environment.
+This is an attempt to explain all the decisions and logic that went behind Manticore. These articles also include recommendations for those who wish to use Manticore in their own environment. To use an already hosted version of Manticore and for more information on how to test an app with Manticore, see: https://smartdevicelink.com/resources/manticore/
 
 ## How to Setup Manticore on AWS
 Learn how to setup Manticore on some AWS EC2 machines.
