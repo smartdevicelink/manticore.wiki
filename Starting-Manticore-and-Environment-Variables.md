@@ -10,7 +10,7 @@ Setting up the wrong configuration may cause Manticore to refuse to run. Therefo
 ### Basic useful environment variables
 ```bash
 # (REQUIRED) The docker image name of the Manticore server. 
-# Note that this environment variable is only referenced in the "manticore-job.js" file and not in the server
+# Note that this environment variable is only used for the "manticore-job.js" file and not for the server
 MANTICORE_IMAGE
 # The logging level for Manticore. Defaults to 'debug'
 # Set to 'error' to only log errors
