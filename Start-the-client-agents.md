@@ -6,7 +6,7 @@ As long as the client agents know the address of one running server on start up,
 
 ## Start the Consul client agent
 
-On my second machine download the consul and nomad binaries again. I'm first going to start up the local consul agent and activate some important features:  
+On the second machine download the consul and nomad binaries again. I'm first going to start up the local consul agent and activate some important features:  
 ```sudo consul agent -data-dir="/tmp/consul" -bind=<ip> -client=<ip> >> /var/log/consul/output.log &```
 
   * ```consul agent``` starts the agent in client mode. Remember that adding ```-server``` starts the agent in server mode
