@@ -80,7 +80,7 @@ AWS_REGION
 # The name of the AWS ELB that Manticore should be controlling
 ELB_MANTICORE_NAME
 # The port for the SSL protocol listener for the ELB. Do not make it 443! 
-# You should be using# a classic load balancer for Manticore, and 
+# You should be using a classic load balancer for Manticore, and 
 # WebSocket and HTTP connections cannot happen on the same port in this case!
 ELB_WS_PORT
 ```
