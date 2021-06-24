@@ -24,8 +24,8 @@ We are going to start up only one Nomad and one Consul server. Don't do this in 
 Download the binaries [[here|https://www.consul.io/downloads.html]] and [[here|https://www.nomadproject.io/downloads.html]]. Or, use a script:
 
 ```bash
-CONSUL_VERSION=1.4.4
-NOMAD_VERSION=0.9.0
+CONSUL_VERSION=1.5.2
+NOMAD_VERSION=0.9.3
 #download consul and nomad and set them up
 wget https://releases.hashicorp.com/consul/${CONSUL_VERSION}/consul_${CONSUL_VERSION}_linux_amd64.zip
 unzip consul_${CONSUL_VERSION}_linux_amd64.zip
@@ -39,7 +39,7 @@ sudo mv nomad /bin/nomad
 
 ```
 
-It would also help if you add the binaries to your path. Also, please use at a minimum the versions that have been tested to work with Manticore, which is Consul at least v1.4.4 and Nomad at least v0.9.0.
+It would also help if you add the binaries to your path. Also, please use at a minimum the versions that have been tested to work with Manticore, which is Consul at least v1.5.2 and Nomad at least v0.9.3.
 
 ## Start the Consul server agent
 Now it's time to start the Consul server. Both the Consul server and the Nomad server will be running on the same machine in this walkthrough. Here is the magic command:  
