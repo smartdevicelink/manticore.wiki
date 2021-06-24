@@ -20,7 +20,7 @@ Returns all available job types. Job types are dependent on what the job interfa
 {
     "core": {
         "versions": [
-            "4.5.1"
+            "7.1.1"
         ],
         "builds": [
             "default"
@@ -30,7 +30,7 @@ Returns all available job types. Job types are dependent on what the job interfa
         {
             "type": "generic",
             "versions": [
-                "minimal"
+                "minimal-0.10.0"
             ]
         }
     ]
@@ -43,12 +43,12 @@ Submits a job to be run on Manticore. Since it is expected that jobs may take a 
 {
     "id": 3, //if JWT_SECRET is disabled, this is required. This uniquely identifies a client's request
     "core": { //example sdl_core settings
-        "version": "4.5.1",
+        "version": "7.1.1",
         "build": "default"
     },
     "hmi": { //example generic_hmi settings
         "type": "generic",
-        "version": "minimal"
+        "version": "minimal-0.10.0"
     }
 }
 ```
