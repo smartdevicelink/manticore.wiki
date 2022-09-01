@@ -9,6 +9,8 @@ Learn how to setup Manticore on some AWS EC2 machines.
 
 [[Architecture|Architecture]]
 
+[[Set up Manticore Locally|Set up Manticore Locally]]
+
 [[Set up the clusters|Set up the clusters]]
 
 [[Start the client agents|Start the client agents]]
