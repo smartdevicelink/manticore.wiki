@@ -4,7 +4,7 @@ The focus of this wiki is launching Manticore on AWS. This is because you should
 
 ## Setup
 
-Spin up a virtual machine such as Ubuntu 18.04+ for all the programs to run in. You will need Docker, NPM, Node, Consul, Nomad, and Git installed. For Consul and Nomad you may use this script to download and setup on your VM:
+Spin up a virtual machine such as Ubuntu 18.04+ for all the programs to run in. You will need Docker, NPM, Node, Consul, Nomad, and Git installed. For Consul and Nomad you may use this script to download and set up on your VM:
 
 ```
 CONSUL_VERSION=1.5.2
@@ -59,7 +59,7 @@ client {
 }
 ```
 
-Replace <LOCAL_IP> with your local IP address as before. This file tells Nomad where to find the Consul agent to connect to, assures that only one agent needs to run to form a server cluster, and that it is a manticore and job agent, which allows the Manticore, Core and Generic HMI Docker containers to be executable on this machine.
+Replace <LOCAL_IP> with your local IP address as before. This file tells Nomad where to find the Consul agent to connect to, assures that only one agent needs to run to form a server cluster, and that it is a Manticore and job agent, which allows the Manticore, Core and Generic HMI Docker containers to be executable on this machine.
 
 Then, save the file as `config.hcl` and then run Nomad:
 
@@ -82,4 +82,4 @@ npm install
 npm start
 ```
 
-Once running there will be a webpage available on http://localhost:4000 where you may test requesting jobs. Note that the first two job requests may fail because Manticore must download the SDL Core and Generic HMI docker images first, which will take long enough for the job allocation timer to go past a healthy threshold and the job will fail.
+Once running there will be a webpage available on http://localhost:4000 where you may test requesting jobs. Note that the first two job requests may fail because Manticore must download the SDL Core and Generic HMI Docker images first, which will take long enough for the job allocation timer to go past a healthy threshold and the job will fail.
