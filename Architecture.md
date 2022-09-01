@@ -30,4 +30,6 @@ This next image should be pretty self-explanatory. In this case the machine that
 
 ![Manticore Production Full](https://s3.amazonaws.com/manticore-public/Manticore+Production+Full.png)
 
-[[Read on to learn how to set up a simple Nomad and Consul cluster|Set up the clusters]]
+[[Read on to learn how to set up a simple Nomad and Consul cluster on AWS.|Set up the clusters]]
+
+[[Alternatively, you can learn how to set up Manticore locally with just a single machine needed.|Set up Manticore Locally]]
