@@ -13,7 +13,7 @@ NOMAD_VERSION=0.9.3
 wget https://releases.hashicorp.com/consul/${CONSUL_VERSION}/consul_${CONSUL_VERSION}_linux_amd64.zip
 unzip consul_${CONSUL_VERSION}_linux_amd64.zip
 rm consul_${CONSUL_VERSION}_linux_amd64.zip
-sudo mv consul /usr//bin/consul
+sudo mv consul /usr/bin/consul
 
 wget https://releases.hashicorp.com/nomad/${NOMAD_VERSION}/nomad_${NOMAD_VERSION}_linux_amd64.zip
 unzip nomad_${NOMAD_VERSION}_linux_amd64.zip
